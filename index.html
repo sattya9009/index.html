@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sattya Bahadur Rokaya | सत्य बहादुर रोकाया — Portfolio</title>
+
+  <!-- Google Fonts: Poppins (English), Noto Sans Devanagari (Nepali/Hindi), Caveat (Script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 for clean UI & Social Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
+            script: ['Caveat', 'cursive'],
+          },
+          colors: {
+            brand: {
+              blue: '#0b5cff',
+              navy: '#0a1f44',
+              deep: '#071a38',
+              green: '#0ea33a',
+              sky: '#38bdf8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #dff2ff;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --text-main: #0c234d;
+      --text-muted: #334e7b;
+      --border-soft: rgba(255, 255, 255, 0.8);
+      --nav-bg: rgba(240, 249, 255, 0.88);
+    }
+
+    html.dark {
+      --bg-page: #061329;
+      --bg-card: rgba(13, 31, 61, 0.92);
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --border-soft: rgba(56, 189, 248, 0.25);
+      --nav-bg: rgba(10, 25, 52, 0.9);
+    }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Sticky Glass Navigation Bar */
+    .glass-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 8px 28px rgba(11, 92, 255, 0.14);
+    }
+
+    /* Hero Scenic Mountain Background */
+    .hero-bg {
+      background: linear-gradient(180deg, #9dd8ff 0%, #d4eeff 42%, #eaf6ff 70%, #b8e3ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    html.dark .hero-bg {
+      background: linear-gradient(180deg, #0b254f 0%, #0e3264 48%, #0a1f44 100%);
+    }
+
+    /* Rainbow Divider Line under Hero Name */
+    .rainbow-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #06b6d4, #2563eb, #8b5cf6);
+    }
+
+    /* Glossy Pill Buttons */
+    .btn-pill-green {
+      background: linear-gradient(180deg, #16b347 0%, #0a7a2e 100%);
+      box-shadow: 0 8px 20px rgba(14, 163, 58, 0.35), inset 0 1px 0 rgba(255,255,255,0.45);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .btn-pill-green:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    .btn-pill-blue {
+      background: linear-gradient(180deg, #1d75ff 0%, #0842d4 100%);
+      box-shadow: 0 8px 20px rgba(11, 92, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.45);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .btn-pill-blue:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+    /* Main Card Styles */
+    .surface-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 12px 30px rgba(10, 31, 68, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+    }
+
+    /* Pastel Service Mini-Cards */
+    .svc-yellow { background: linear-gradient(180deg, #fff6da 0%, #ffe6a8 100%); border: 1.5px solid #fcd34d; }
+    .svc-green  { background: linear-gradient(180deg, #e3fcef 0%, #c4f3d9 100%); border: 1.5px solid #6ee7b7; }
+    .svc-purple { background: linear-gradient(180deg, #f3e8ff 0%, #e0c7ff 100%); border: 1.5px solid #c084fc; }
+    .svc-cyan   { background: linear-gradient(180deg, #e0f7ff 0%, #bae8ff 100%); border: 1.5px solid #38bdf8; }
+    .svc-pink   { background: linear-gradient(180deg, #ffe4f2 0%, #ffc4e1 100%); border: 1.5px solid #f472b6; }
+
+    html.dark .svc-yellow { background: linear-gradient(180deg, #3b2f10 0%, #2a210b 100%); border-color: #b45309; }
+    html.dark .svc-green  { background: linear-gradient(180deg, #0d3324 0%, #09241a 100%); border-color: #059669; }
+    html.dark .svc-purple { background: linear-gradient(180deg, #2d1b4e 0%, #201238 100%); border-color: #7c3aed; }
+    html.dark .svc-cyan   { background: linear-gradient(180deg, #0c3547 0%, #082432 100%); border-color: #0284c7; }
+    html.dark .svc-pink   { background: linear-gradient(180deg, #42172f 0%, #2e1021 100%); border-color: #db2777; }
+
+    .svc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(11, 92, 255, 0.16);
+    }
+
+    /* Quick Links Navy Gradient Card */
+    .quick-links-card {
+      background: linear-gradient(180deg, #0d2b66 0%, #06183b 100%);
+      border: 2px solid #2563eb;
+      box-shadow: 0 12px 30px rgba(6, 24, 59, 0.35);
+    }
+
+    /* Thank You Banner */
+    .thank-you-banner {
+      background: linear-gradient(90deg, #74b9ff 0%, #dff2ff 50%, #74b9ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    html.dark .thank-you-banner {
+      background: linear-gradient(90deg, #0b254f 0%, #143d7a 50%, #0b254f 100%);
+    }
+
+    /* Handwriting Floating Text */
+    .float-hand {
+      font-family: 'Caveat', cursive;
+      transform: rotate(-6deg);
+      text-shadow: 0 2px 10px rgba(255,255,255,0.9);
+    }
+    html.dark .float-hand {
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ==================== 1. STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 px-2 sm:px-4 pt-2 sm:pt-3 pb-1">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+
+      <!-- Main Glass Pill Container (Logo + Links) -->
+      <div class="glass-nav rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between flex-1 min-w-0">
+        <!-- Left: Avatar + Name -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-blue-500 shadow-sm bg-blue-100 shrink-0">
+            <img src="https://placehold.co/128x128/0b5cff/ffffff?text=SBR" alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
+          </div>
+          <div class="leading-tight">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 transition">Sattya Bahadur Rokaya</div>
+            <div class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-blue-200">सत्य बहादुर रोकाया</div>
+          </div>
+        </a>
+
+        <!-- Center: Desktop Pill Nav Links -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5 mx-2">
+          <a href="#home" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-b from-blue-500 to-blue-700 text-white text-xs font-semibold shadow-md">
+            <i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span>
+          </a>
+          <a href="#about" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+            <i class="fa-solid fa-user"></i> <span data-i18n="nav_about">About</span>
+          </a>
+          <a href="#apps" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+            <i class="fa-solid fa-grip"></i> <span data-i18n="nav_apps">Apps</span>
+          </a>
+          <a href="#services" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+            <i class="fa-solid fa-wrench"></i> <span data-i18n="nav_services">Services</span>
+          </a>
+          <button onclick="openModal('contactModal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+            <i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contact">Contact</span>
+          </button>
+          <button onclick="openInfoModal('Privacy Policy', 'This portfolio respects your privacy. No personal data is collected or tracked without your consent.')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+            <i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy</span>
+          </button>
+          <button onclick="openInfoModal('Terms of Service', 'All services and app downloads are provided directly by Sattya Bahadur Rokaya from Mudkechula-8, Okta, Dolpa, Nepal.')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+            <i class="fa-solid fa-file-lines"></i> <span data-i18n="nav_terms">Terms</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="menuBtn" aria-label="Open menu" class="lg:hidden w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow hover:bg-blue-700 transition">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Right Utility Pill (Theme Switcher + Language Dropdown) -->
+      <div class="glass-nav rounded-full px-2 sm:px-3 py-1.5 sm:py-2 hidden sm:flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Theme Buttons -->
+        <button onclick="setTheme('light')" title="Light Mode" class="w-7 h-7 rounded-full flex items-center justify-center text-amber-500 hover:bg-amber-100 dark:hover:bg-slate-700 transition">
+          <i class="fa-solid fa-sun text-sm"></i>
+        </button>
+        <button onclick="setTheme('dark')" title="Dark Mode" class="w-7 h-7 rounded-full flex items-center justify-center text-blue-700 dark:text-sky-300 hover:bg-blue-100 dark:hover:bg-slate-700 transition">
+          <i class="fa-solid fa-moon text-sm"></i>
+        </button>
+        <button onclick="setTheme('auto')" title="Auto Theme" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <i class="fa-solid fa-gear text-sm"></i>
+        </button>
+
+        <span class="w-px h-5 bg-slate-300 dark:bg-slate-600 mx-0.5"></span>
+
+        <!-- Nepal Flag + Language Selector -->
+        <div class="flex items-center gap-1.5">
+          <!-- Crisp Inline Nepal Flag SVG -->
+          <svg class="w-4 h-5 shrink-0" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nepal Flag">
+            <path d="M1 1L18 11H8L20 22H1V1Z" fill="#DC143C" stroke="#003893" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="6.5" cy="9" r="2.2" fill="#fff"/>
+            <circle cx="6.5" cy="18" r="2.8" fill="#fff"/>
+          </svg>
+          <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-transparent text-xs font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer pr-1">
+            <option value="ne" class="text-slate-900">नेपाली</option>
+            <option value="en" selected class="text-slate-900">English</option>
+            <option value="hi" class="text-slate-900">हिन्दी</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto glass-nav rounded-2xl p-4 shadow-xl">
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <a href="#home" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+        <a href="#about" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-user"></i> <span data-i18n="nav_about">About</span></a>
+        <a href="#apps" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-grip"></i> <span data-i18n="nav_apps">Apps</span></a>
+        <a href="#services" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-wrench"></i> <span data-i18n="nav_services">Services</span></a>
+        <button onclick="toggleMobileMenu(); openModal('contactModal')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contact">Contact</span></button>
+        <button onclick="toggleMobileMenu(); openInfoModal('Privacy Policy', 'This portfolio respects your privacy. No personal data is collected or tracked without your consent.')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy</span></button>
+      </div>
+      <!-- Mobile Theme + Language Row -->
+      <div class="flex sm:hidden items-center justify-between pt-3 border-t border-slate-300 dark:border-slate-700">
+        <div class="flex items-center gap-2">
+          <button onclick="setTheme('light')" class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-sun"></i></button>
+          <button onclick="setTheme('dark')" class="w-8 h-8 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center"><i class="fa-solid fa-moon"></i></button>
+          <button onclick="setTheme('auto')" class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-gear"></i></button>
+        </div>
+        <select onchange="changeLanguage(this.value)" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 text-xs font-bold text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600">
+          <option value="ne">नेपाली</option>
+          <option value="en" selected>English</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="home" class="hero-bg relative mt-1">
+    <!-- Stylized Himalayan Mountain SVG Backdrop -->
+    <svg class="absolute bottom-0 left-0 w-full h-44 sm:h-64 md:h-80 pointer-events-none opacity-85" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <!-- Distant Snow Peaks -->
+      <path fill="#e8f4ff" d="M0,224L120,160L240,200L360,110L490,190L620,85L760,175L900,95L1060,180L1200,105L1340,170L1440,130L1440,320L0,320Z"/>
+      <!-- Mid Mountain Ridge -->
+      <path fill="#7fb5e8" fill-opacity="0.55" d="M0,256L160,195L320,235L480,165L650,225L840,145L1000,210L1160,155L1320,215L1440,180L1440,320L0,320Z"/>
+      <!-- Green Foothills (Dolpa Aesthetic) -->
+      <path fill="#2d6a4f" fill-opacity="0.72" d="M0,290L180,250L380,275L580,245L780,270L980,235L1180,265L1360,230L1440,255L1440,320L0,320Z"/>
+      <!-- Smooth Sky Curve Transition -->
+      <path fill="var(--bg-page)" d="M0,305 Q360,275 720,302 T1440,290 L1440,320 L0,320 Z"/>
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-10 sm:pb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <!-- Left Column: Identity, Tagline, Location & CTAs -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="flex items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-2">
+            <!-- Nepal Flag SVG -->
+            <svg class="w-10 h-12 sm:w-12 sm:h-16 shrink-0 drop-shadow-md" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nepal Flag">
+              <path d="M1 1L18 11H8L20 22H1V1Z" fill="#DC143C" stroke="#003893" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="6.5" cy="9" r="2.2" fill="#fff"/>
+              <circle cx="6.5" cy="18" r="2.8" fill="#fff"/>
+            </svg>
+            <div>
+              <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#0a236b] dark:text-white tracking-tight leading-tight drop-shadow-sm">
+                Sattya Bahadur Rokaya
+              </h1>
+              <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0b2a82] dark:text-sky-300 mt-0.5 leading-snug">
+                सत्य बहादुर रोकाया
+              </div>
+            </div>
+          </div>
+
+          <!-- Colorful Gradient Divider -->
+          <div class="rainbow-bar w-full max-w-lg mx-auto lg:mx-0 my-3.5"></div>
+
+          <!-- Tagline -->
+          <p class="text-sm sm:text-base md:text-[17px] font-bold text-slate-900 dark:text-slate-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Flutter &amp; Android App Developer <span class="text-blue-600 dark:text-sky-400">|</span>
+            Electrical &amp; Solar Wiring Technician <span class="text-blue-600 dark:text-sky-400">|</span>
+            Mobile Repair Specialist <span class="text-blue-600 dark:text-sky-400">|</span>
+            Dolpa Creator
+          </p>
+
+          <!-- Location -->
+          <div class="mt-3 flex items-start justify-center lg:justify-start gap-2 text-xs sm:text-sm font-semibold text-[#0c234d] dark:text-blue-100">
+            <i class="fa-solid fa-location-dot text-red-600 text-lg mt-0.5 shrink-0"></i>
+            <span>Mudkechula Rural Municipality - 8, Okta, Dolpa,<br class="hidden sm:inline" /> Karnali Province, Nepal (Postal Code: 21400)</span>
+          </div>
+
+          <!-- Two Pill CTA Buttons -->
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <a href="#apps" class="btn-pill-green w-full sm:w-auto px-6 py-3 rounded-full text-white flex items-center justify-center gap-3 transition">
+              <i class="fa-brands fa-google-play text-2xl"></i>
+              <div class="text-left leading-tight">
+                <div class="text-sm sm:text-base font-extrabold" data-i18n="hero_app_btn">My Released App</div>
+                <div class="text-[11px] font-medium opacity-95">View on Google Play <i class="fa-solid fa-arrow-right ml-0.5"></i></div>
+              </div>
+            </a>
+
+            <button onclick="openModal('contactModal')" class="btn-pill-blue w-full sm:w-auto px-6 py-3 rounded-full text-white flex items-center justify-center gap-3 transition">
+              <i class="fa-solid fa-user text-xl"></i>
+              <div class="text-left leading-tight">
+                <div class="text-sm sm:text-base font-extrabold" data-i18n="hero_contact_btn">Contact Me</div>
+                <div class="text-[11px] font-medium opacity-95">Let's Connect <i class="fa-solid fa-arrow-right ml-0.5"></i></div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Hero Portrait Frame + Floating Script -->
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+          <!-- Floating Handwritten Text -->
+          <div class="float-hand absolute top-0 right-2 sm:right-6 lg:-right-2 z-20 text-3xl sm:text-4xl font-bold text-[#0b2a82] dark:text-sky-300 leading-[0.9] text-center select-none">
+            Innovate<br/>Create<br/>Serve
+            <div class="w-16 h-1 bg-gradient-to-r from-red-500 to-blue-600 rounded-full mx-auto mt-1"></div>
+          </div>
+
+          <!-- Stylish Portrait Placeholder (Swap src with your cutout PNG) -->
+          <div class="relative w-64 sm:w-72 md:w-80 aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl bg-gradient-to-b from-sky-200 to-blue-900">
+            <img
+              src="https://placehold.co/640x800/0b2a82/ffffff?text=Hero+Portrait%0A(Swap+Photo)"
+              alt="Sattya Bahadur Rokaya Portrait"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MY RELEASED APP & OUR SERVICES ROW ==================== -->
+  <section id="apps" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 relative z-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Left Card: My Released App (5 cols) -->
+      <div class="lg:col-span-5 relative pt-4 flex">
+        <!-- Floating Green Header Pill -->
+        <div class="absolute top-0 left-5 z-10 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-5 py-1.5 rounded-full text-sm font-extrabold shadow-md flex items-center gap-2 border-2 border-white">
+          <span data-i18n="released_app">My Released App</span>
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <div class="surface-card w-full rounded-[24px] p-5 sm:p-6 pt-8 border-2 border-green-500 flex flex-col justify-between">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <!-- App Identity -->
+            <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+              <div class="flex items-center gap-3">
+                <!-- Contact Nepal App Icon Badge -->
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 to-green-600 shadow-lg flex items-center justify-center border-2 border-white shrink-0">
+                  <svg class="w-10 h-11" viewBox="0 0 24 30" fill="none">
+                    <path d="M2 2L18 11H9L20 22H2V2Z" fill="#DC143C" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="7" cy="9" r="2" fill="#fff"/>
+                    <circle cx="7" cy="18" r="2.5" fill="#fff"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Contact Nepal</h2>
+                  <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">by Sattya Bahadur Rokaya</p>
+                </div>
+              </div>
+              <p class="mt-2.5 text-[11px] font-bold text-slate-700 dark:text-slate-200 tracking-tight">
+                Scan • Connect • Recharge • Donate
+              </p>
+            </div>
+
+            <!-- Feature Checklist -->
+            <ul class="space-y-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> QR Scan</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Wi-Fi Connect</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> NTC/Ncell Recharge</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Offline Donation</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Local Favorites</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Multi-Language</li>
+            </ul>
+          </div>
+
+          <!-- Realistic Google Play Badge Button -->
+          <div class="mt-5 flex justify-center">
+            <a href="https://play.google.com" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-3 bg-black hover:bg-slate-900 text-white px-5 py-2.5 rounded-xl border border-slate-600 shadow-lg transition transform hover:-translate-y-0.5">
+              <i class="fa-brands fa-google-play text-2xl text-emerald-400"></i>
+              <div class="text-left leading-none">
+                <div class="text-[9px] uppercase tracking-wider text-slate-300">GET IT ON</div>
+                <div class="text-lg font-bold tracking-tight mt-0.5">Google Play</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card: Our Services (7 cols) -->
+      <div id="services" class="lg:col-span-7 relative pt-4 flex">
+        <!-- Floating Blue Header Pill -->
+        <div class="absolute top-0 left-5 z-10 bg-gradient-to-r from-blue-700 to-blue-500 text-white px-5 py-1.5 rounded-full text-sm font-extrabold shadow-md flex items-center gap-2 border-2 border-white">
+          <i class="fa-solid fa-star text-yellow-300"></i>
+          <span data-i18n="our_services">Our Services</span>
+        </div>
+
+        <div class="surface-card w-full rounded-[24px] p-4 sm:p-5 pt-8 flex flex-col justify-center">
+          <!-- Responsive 5-Card Grid: 2 on mobile, 3 on tablet, 5 on desktop -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+
+            <!-- Service 1: Electrical Wiring -->
+            <div class="svc-card svc-yellow rounded-2xl p-3 flex flex-col items-center text-center justify-between">
+              <div class="w-11 h-11 rounded-full bg-amber-400 text-white flex items-center justify-center shadow mb-2">
+                <i class="fa-solid fa-bolt text-lg"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold text-slate-900 dark:text-amber-100 leading-tight">Electrical Wiring</h3>
+                <p class="text-[10px] font-semibold text-slate-700 dark:text-amber-200/80 mt-1">(House • School • Office)</p>
+              </div>
+              <button onclick="openServiceModal('Electrical Wiring', 'Safe and reliable house, school, and office electrical wiring, circuit protection, DB box setup, and troubleshooting across Dolpa and nearby areas.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
+                Learn More <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Service 2: Solar Wiring & Setup -->
+            <div class="svc-card svc-green rounded-2xl p-3 flex flex-col items-center text-center justify-between">
+              <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow mb-2">
+                <i class="fa-solid fa-solar-panel text-lg"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold text-slate-900 dark:text-emerald-100 leading-tight">Solar Wiring &amp; Setup</h3>
+                <p class="text-[10px] font-semibold text-slate-700 dark:text-emerald-200/80 mt-1">(Panel • Battery • Inverter)</p>
+              </div>
+              <button onclick="openServiceModal('Solar Wiring & Setup', 'Complete off-grid solar panel installation, battery bank sizing, charge controller setup, and inverter wiring built for high-altitude reliability.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
+                Learn More <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Service 3: Android / Flutter App Development -->
+            <div class="svc-card svc-purple rounded-2xl p-3 flex flex-col items-center text-center justify-between">
+              <div class="w-11 h-11 rounded-full bg-purple-600 text-white flex items-center justify-center shadow mb-2">
+                <i class="fa-solid fa-code text-base"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold text-slate-900 dark:text-purple-100 leading-tight">Android / Flutter App Dev</h3>
+                <p class="text-[10px] font-semibold text-slate-700 dark:text-purple-200/80 mt-1">(Custom Mobile Apps)</p>
+              </div>
+              <button onclick="openServiceModal('Android / Flutter App Development', 'Modern, fast, and offline-friendly Android & cross-platform Flutter applications with clean UI, multi-language support, and Play Store publishing.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
+                Learn More <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Service 4: Mobile Repair (No power IC mention) -->
+            <div class="svc-card svc-cyan rounded-2xl p-3 flex flex-col items-center text-center justify-between">
+              <div class="w-11 h-11 rounded-full bg-sky-500 text-white flex items-center justify-center shadow mb-2">
+                <i class="fa-solid fa-screwdriver-wrench text-base"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold text-slate-900 dark:text-sky-100 leading-tight">Mobile Repair</h3>
+                <p class="text-[10px] font-semibold text-slate-700 dark:text-sky-200/80 mt-1">(Flashing, FRP, Display/Battery)</p>
+              </div>
+              <button onclick="openServiceModal('Mobile Repair', 'Trusted smartphone servicing including software flashing, FRP solutions, display replacement, and battery replacement for major Android brands.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
+                Learn More <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Service 5: Graphic Design -->
+            <div class="svc-card svc-pink rounded-2xl p-3 flex flex-col items-center text-center justify-between col-span-2 sm:col-span-1">
+              <div class="w-11 h-11 rounded-full bg-pink-500 text-white flex items-center justify-center shadow mb-2">
+                <i class="fa-solid fa-palette text-base"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold text-slate-900 dark:text-pink-100 leading-tight">Graphic Design</h3>
+                <p class="text-[10px] font-semibold text-slate-700 dark:text-pink-200/80 mt-1">(Certificates &amp; Invitations)</p>
+              </div>
+              <button onclick="openServiceModal('Graphic Design, Certificates & Event Invitations', 'Creative posters, logos, official certificates, event invitations, and social media visuals designed in both Nepali and English.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
+                Learn More <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. ABOUT ME, MY PROJECTS & QUICK LINKS ==================== -->
+  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Card 1: About Me (4 cols) -->
+      <div class="lg:col-span-4 surface-card rounded-[24px] p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <h2 class="text-lg font-extrabold text-blue-900 dark:text-white" data-i18n="about_me">About Me</h2>
+          </div>
+
+          <div class="flex gap-3.5 items-start">
+            <div class="w-24 sm:w-28 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-blue-200 shadow shrink-0 bg-blue-100">
+              <img src="https://placehold.co/320x400/0b5cff/ffffff?text=About+Photo" alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
+            </div>
+            <p class="text-xs sm:text-[13px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+              Hi! I am <strong class="text-slate-900 dark:text-white">Sattya Bahadur Rokaya</strong>, from Mudkechula Rural Municipality - 8, Okta, Dolpa. I am a Mobile App Developer, Electrical &amp; Solar Wiring Technician, Mobile Repair Specialist and Content Creator...
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-4 flex justify-end">
+          <button onclick="openInfoModal('About Sattya Bahadur Rokaya', 'Hello! I am Sattya Bahadur Rokaya from Mudkechula Rural Municipality - 8, Okta, Dolpa, Karnali Province, Nepal. I build useful Flutter & Android apps like Contact Nepal, deliver reliable electrical & solar wiring installations, provide trusted mobile repair services, and showcase Dolpa\'s culture and landscapes through Dolpa Diaries.')"
+                  class="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition">
+            Read More <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: My Projects (5 cols) -->
+      <div class="lg:col-span-5 surface-card rounded-[24px] p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm">
+              <i class="fa-solid fa-code"></i>
+            </span>
+            <h2 class="text-lg font-extrabold text-blue-900 dark:text-white" data-i18n="my_projects">My Projects</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Project 1: Contact Nepal -->
+            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col items-center text-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-400 to-green-600 shadow flex items-center justify-center mb-2">
+                <svg class="w-8 h-9" viewBox="0 0 24 30" fill="none">
+                  <path d="M2 2L18 11H9L20 22H2V2Z" fill="#DC143C" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+                  <circle cx="7" cy="9" r="2" fill="#fff"/>
+                  <circle cx="7" cy="18" r="2.5" fill="#fff"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Contact Nepal</h3>
+                <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Connect • Recharge • Scan</p>
+                <div class="mt-1 flex items-center justify-center gap-0.5 text-amber-400 text-xs">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                  <span class="text-slate-800 dark:text-slate-200 font-bold ml-1">4.8</span>
+                </div>
+                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">100K+ Downloads</p>
+              </div>
+              <a href="https://play.google.com" target="_blank" rel="noopener" class="mt-3 w-full py-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-[11px] font-bold shadow transition">
+                View on Play Store <i class="fa-solid fa-arrow-right ml-0.5"></i>
+              </a>
+            </div>
+
+            <!-- Project 2: Dolpa Diaries -->
+            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col items-center text-center justify-between">
+              <div class="w-full h-20 rounded-xl overflow-hidden mb-2 border border-sky-200">
+                <img src="https://placehold.co/480x240/1d4ed8/ffffff?text=Dolpa+Diaries+Mountains" alt="Dolpa Diaries" class="w-full h-full object-cover" />
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-blue-900 dark:text-sky-300 leading-tight">डोल्पा डायरीज<br/>Dolpa Diaries</h3>
+                <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">High-altitude Mountain &amp; Trek Reels</p>
+              </div>
+              <a href="https://facebook.com" target="_blank" rel="noopener" class="mt-3 w-full py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold shadow transition">
+                Follow on Facebook <i class="fa-solid fa-arrow-right ml-0.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Quick Links (3 cols) -->
+      <div class="lg:col-span-3 quick-links-card rounded-[24px] p-5 text-white flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-link text-sky-300 text-lg"></i>
+            <h2 class="text-lg font-extrabold" data-i18n="quick_links">Quick Links</h2>
+          </div>
+
+          <div class="space-y-2.5">
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+              <i class="fa-brands fa-youtube text-red-500 text-xl bg-white rounded-md px-1 py-0.5"></i> YouTube
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+              <i class="fa-brands fa-facebook text-blue-500 text-xl bg-white rounded-md px-1 py-0.5"></i> Facebook
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+              <i class="fa-brands fa-github text-slate-900 text-xl bg-white rounded-md px-1 py-0.5"></i> GitHub
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+              <i class="fa-brands fa-linkedin text-sky-600 text-xl bg-white rounded-md px-1 py-0.5"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-4 text-center font-script text-2xl text-amber-300 tracking-wide">
+          Stay Connected with Me
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 5. THANK YOU BANNER ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
+    <div class="thank-you-banner rounded-[24px] p-6 sm:p-8 border border-white/80 dark:border-blue-500/30 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <!-- Subtle Mountain Silhouette -->
+      <svg class="absolute bottom-0 left-0 w-full h-24 opacity-25 pointer-events-none" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path fill="#0b2a82" d="M0,100L150,45L320,90L480,30L660,85L860,35L1040,80L1200,50L1200,120L0,120Z"/>
+      </svg>
+
+      <div class="relative z-10 flex flex-col items-center md:items-start mx-auto md:mx-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-heart text-red-500 text-3xl animate-pulse"></i>
+          <h2 class="font-script text-4xl sm:text-5xl font-bold text-[#0a236b] dark:text-white" data-i18n="thank_you">Thank You!</h2>
+        </div>
+        <p class="mt-1 text-xs sm:text-sm font-bold text-[#0c234d] dark:text-blue-100 max-w-xl">
+          For visiting my website. Together we can build a smarter and more connected Dolpa 🇳🇵
+        </p>
+      </div>
+
+      <a href="#apps" class="relative z-10 btn-pill-blue px-6 py-2.5 rounded-full text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shrink-0 transition">
+        <i class="fa-solid fa-rocket"></i> Explore My Work <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="mt-6 sm:mt-8 bg-[#071a38] text-white border-t border-blue-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+
+      <!-- Left: Copyright & Address -->
+      <div class="text-xs leading-relaxed">
+        <div class="font-bold text-slate-100">© 2025 Sattya Bahadur Rokaya. All Rights Reserved.</div>
+        <div class="text-slate-300 mt-0.5">Mudkechula Rural Municipality - 8, Okta, Dolpa, Nepal</div>
+      </div>
+
+      <!-- Center: Circular Social Icons -->
+      <div class="flex items-center gap-3">
+        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="w-10 h-10 rounded-full bg-red-600 hover:bg-red-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-sky-600 hover:bg-sky-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+
+      <!-- Right: GitHub Pages Badge + Scroll Top -->
+      <div class="flex items-center gap-3">
+        <div class="text-xs text-slate-300 flex items-center gap-1.5">
+          <span>Powered by</span>
+          <i class="fa-brands fa-github text-white text-base"></i>
+          <strong class="text-white">GitHub Pages</strong>
+        </div>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top"
+                class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-lg transition transform hover:-translate-y-1">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS (CONTACT & INFO) ==================== -->
+  <!-- Contact Modal -->
+  <div id="contactModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+      <button onclick="closeModal('contactModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-xl font-extrabold text-blue-900 dark:text-white mb-1">Contact Me</h3>
+      <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Mudkechula-8, Okta, Dolpa, Nepal</p>
+
+      <form onsubmit="handleContactSubmit(event)" class="space-y-3">
+        <input type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <input type="email" required placeholder="Your Email or Phone" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <textarea rows="3" required placeholder="How can I help you?" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition">Send Message</button>
+      </form>
+      <div id="contactSuccess" class="hidden mt-3 p-3 rounded-xl bg-green-100 text-green-800 text-xs font-bold text-center">
+        Thank you! Your message has been received.
+      </div>
+    </div>
+  </div>
+
+  <!-- General Info / Service Modal -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+      <button onclick="closeModal('infoModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 id="infoModalTitle" class="text-xl font-extrabold text-blue-900 dark:text-white mb-2">Details</h3>
+      <p id="infoModalBody" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+      <button onclick="closeModal('infoModal')" class="mt-5 w-full py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+    menuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Theme Switcher (Light / Dark / Auto)
+    function setTheme(mode) {
+      if (mode === 'dark') {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      } else if (mode === 'light') {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+      } else {
+        localStorage.removeItem('theme');
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      }
+    }
+    // Load saved theme
+    (function initTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved) setTheme(saved);
+      else setTheme('light');
+    })();
+
+    // Multi-Language Translations (English, Nepali, Hindi)
+    const i18n = {
+      en: {
+        nav_home: 'Home', nav_about: 'About', nav_apps: 'Apps', nav_services: 'Services',
+        nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms',
+        hero_app_btn: 'My Released App', hero_contact_btn: 'Contact Me',
+        released_app: 'My Released App', our_services: 'Our Services',
+        about_me: 'About Me', my_projects: 'My Projects', quick_links: 'Quick Links',
+        thank_you: 'Thank You!'
+      },
+      ne: {
+        nav_home: 'होम', nav_about: 'परिचय', nav_apps: 'एप्स', nav_services: 'सेवाहरू',
+        nav_contact: 'सम्पर्क', nav_privacy: 'गोपनीयता', nav_terms: 'नियमहरू',
+        hero_app_btn: 'मेरो प्रकाशित एप', hero_contact_btn: 'सम्पर्क गर्नुहोस्',
+        released_app: 'मेरो प्रकाशित एप', our_services: 'हाम्रा सेवाहरू',
+        about_me: 'मेरो बारेमा', my_projects: 'मेरा प्रोजेक्टहरू', quick_links: 'द्रुत लिङ्कहरू',
+        thank_you: 'धन्यवाद!'
+      },
+      hi: {
+        nav_home: 'होम', nav_about: 'परिचय', nav_apps: 'ऐप्स', nav_services: 'सेवाएँ',
+        nav_contact: 'संपर्क', nav_privacy: 'गोपनीयता', nav_terms: 'शर्तें',
+        hero_app_btn: 'मेरा प्रकाशित ऐप', hero_contact_btn: 'संपर्क करें',
+        released_app: 'मेरा प्रकाशित ऐप', our_services: 'हमारी सेवाएँ',
+        about_me: 'मेरे बारे में', my_projects: 'मेरे प्रोजेक्ट्स', quick_links: 'त्वरित लिंक',
+        thank_you: 'धन्यवाद!'
+      }
+    };
+
+    function changeLanguage(lang) {
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+    function openInfoModal(title, body) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').textContent = body;
+      openModal('infoModal');
+    }
+    function openServiceModal(title, body) {
+      openInfoModal(title, body);
+    }
+
+    // Contact Form Submission (No alert())
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('contactSuccess').classList.add('hidden');
+        closeModal('contactModal');
+      }, 2200);
+    }
+
+    // Close modals when clicking backdrop
+    ['contactModal', 'infoModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+  </script>
+</body>
+</html>
