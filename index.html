@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sattya Bahadur Rokaya | सत्य बहादुर रोकाया — Portfolio</title>
+  <title>Sattya Bahadur Rokaya | सत्य बहादुर रोकाया — Official Portfolio</title>
 
-  <!-- Google Fonts: Poppins (English), Noto Sans Devanagari (Nepali/Hindi), Caveat (Script) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Font Awesome 6 for clean UI & Social Icons -->
+  <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -23,15 +23,6 @@
           fontFamily: {
             sans: ['Poppins', 'Noto Sans Devanagari', 'sans-serif'],
             script: ['Caveat', 'cursive'],
-          },
-          colors: {
-            brand: {
-              blue: '#0b5cff',
-              navy: '#0a1f44',
-              deep: '#071a38',
-              green: '#0ea33a',
-              sky: '#38bdf8',
-            }
           }
         }
       }
@@ -44,18 +35,33 @@
       --bg-card: rgba(255, 255, 255, 0.94);
       --text-main: #0c234d;
       --text-muted: #334e7b;
-      --border-soft: rgba(255, 255, 255, 0.8);
-      --nav-bg: rgba(240, 249, 255, 0.88);
+      --border-soft: rgba(255, 255, 255, 0.88);
+      --nav-bg: rgba(240, 249, 255, 0.92);
+      --primary: #0b5cff;
+      --primary-dark: #0842d4;
+      --base-font-size: 16px;
+    }
+
+    html {
+      font-size: var(--base-font-size);
     }
 
     html.dark {
       --bg-page: #061329;
-      --bg-card: rgba(13, 31, 61, 0.92);
+      --bg-card: rgba(13, 31, 61, 0.94);
       --text-main: #f1f5f9;
       --text-muted: #cbd5e1;
-      --border-soft: rgba(56, 189, 248, 0.25);
-      --nav-bg: rgba(10, 25, 52, 0.9);
+      --border-soft: rgba(56, 189, 248, 0.28);
+      --nav-bg: rgba(10, 25, 52, 0.92);
     }
+
+    /* Multi-Theme Primary Color Overrides */
+    body[data-accent="blue"]   { --primary: #0b5cff; --primary-dark: #0842d4; }
+    body[data-accent="green"]  { --primary: #16a34a; --primary-dark: #15803d; }
+    body[data-accent="orange"] { --primary: #f97316; --primary-dark: #c2410c; }
+    body[data-accent="purple"] { --primary: #9333ea; --primary-dark: #6b21a8; }
+    body[data-accent="red"]    { --primary: #ef4444; --primary-dark: #b91c1c; }
+    body[data-accent="teal"]   { --primary: #0d9488; --primary-dark: #0f766e; }
 
     body {
       font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
@@ -65,53 +71,58 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Sticky Glass Navigation Bar */
+    /* Glass Pill Navbar */
     .glass-nav {
       background: var(--nav-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid var(--border-soft);
-      box-shadow: 0 8px 28px rgba(11, 92, 255, 0.14);
+      box-shadow: 0 8px 26px rgba(11, 92, 255, 0.14);
     }
 
-    /* Hero Scenic Mountain Background */
+    /* Hero Scenic Gradient */
     .hero-bg {
-      background: linear-gradient(180deg, #9dd8ff 0%, #d4eeff 42%, #eaf6ff 70%, #b8e3ff 100%);
+      background: linear-gradient(180deg, #9ad6ff 0%, #d4eeff 46%, #eaf6ff 78%, #b8e3ff 100%);
       position: relative;
       overflow: hidden;
     }
     html.dark .hero-bg {
-      background: linear-gradient(180deg, #0b254f 0%, #0e3264 48%, #0a1f44 100%);
+      background: linear-gradient(180deg, #0b254f 0%, #0e3264 52%, #0a1f44 100%);
     }
 
-    /* Rainbow Divider Line under Hero Name */
     .rainbow-bar {
       height: 4px;
       border-radius: 999px;
       background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #06b6d4, #2563eb, #8b5cf6);
     }
 
-    /* Glossy Pill Buttons */
+    .btn-pill-primary {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255,255,255,0.45);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+    }
+    .btn-pill-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
     .btn-pill-green {
       background: linear-gradient(180deg, #16b347 0%, #0a7a2e 100%);
-      box-shadow: 0 8px 20px rgba(14, 163, 58, 0.35), inset 0 1px 0 rgba(255,255,255,0.45);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(14, 163, 58, 0.32), inset 0 1px 0 rgba(255,255,255,0.45);
+      border: 2px solid rgba(255, 255, 255, 0.88);
     }
     .btn-pill-green:hover { transform: translateY(-2px); filter: brightness(1.06); }
 
-    .btn-pill-blue {
-      background: linear-gradient(180deg, #1d75ff 0%, #0842d4 100%);
-      box-shadow: 0 8px 20px rgba(11, 92, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.45);
-      border: 2px solid rgba(255, 255, 255, 0.85);
-    }
-    .btn-pill-blue:hover { transform: translateY(-2px); filter: brightness(1.06); }
-
-    /* Main Card Styles */
     .surface-card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-soft);
-      box-shadow: 0 12px 30px rgba(10, 31, 68, 0.08);
+      box-shadow: 0 12px 28px rgba(10, 31, 68, 0.08);
       transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+    }
+
+    .accent-header {
+      background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
+    }
+
+    .accent-text {
+      color: var(--primary);
     }
 
     /* Pastel Service Mini-Cards */
@@ -120,26 +131,28 @@
     .svc-purple { background: linear-gradient(180deg, #f3e8ff 0%, #e0c7ff 100%); border: 1.5px solid #c084fc; }
     .svc-cyan   { background: linear-gradient(180deg, #e0f7ff 0%, #bae8ff 100%); border: 1.5px solid #38bdf8; }
     .svc-pink   { background: linear-gradient(180deg, #ffe4f2 0%, #ffc4e1 100%); border: 1.5px solid #f472b6; }
+    .svc-orange { background: linear-gradient(180deg, #fff1e0 0%, #ffd8a8 100%); border: 1.5px solid #fb923c; }
+    .svc-teal   { background: linear-gradient(180deg, #e0f9f4 0%, #b8f1e5 100%); border: 1.5px solid #2dd4bf; }
 
     html.dark .svc-yellow { background: linear-gradient(180deg, #3b2f10 0%, #2a210b 100%); border-color: #b45309; }
     html.dark .svc-green  { background: linear-gradient(180deg, #0d3324 0%, #09241a 100%); border-color: #059669; }
     html.dark .svc-purple { background: linear-gradient(180deg, #2d1b4e 0%, #201238 100%); border-color: #7c3aed; }
     html.dark .svc-cyan   { background: linear-gradient(180deg, #0c3547 0%, #082432 100%); border-color: #0284c7; }
     html.dark .svc-pink   { background: linear-gradient(180deg, #42172f 0%, #2e1021 100%); border-color: #db2777; }
+    html.dark .svc-orange { background: linear-gradient(180deg, #422209 0%, #2e1706 100%); border-color: #ea580c; }
+    html.dark .svc-teal   { background: linear-gradient(180deg, #0a332e 0%, #072420 100%); border-color: #0d9488; }
 
     .svc-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(11, 92, 255, 0.16);
+      box-shadow: 0 14px 28px rgba(11, 92, 255, 0.16);
     }
 
-    /* Quick Links Navy Gradient Card */
     .quick-links-card {
       background: linear-gradient(180deg, #0d2b66 0%, #06183b 100%);
-      border: 2px solid #2563eb;
+      border: 2px solid var(--primary);
       box-shadow: 0 12px 30px rgba(6, 24, 59, 0.35);
     }
 
-    /* Thank You Banner */
     .thank-you-banner {
       background: linear-gradient(90deg, #74b9ff 0%, #dff2ff 50%, #74b9ff 100%);
       position: relative;
@@ -149,7 +162,6 @@
       background: linear-gradient(90deg, #0b254f 0%, #143d7a 50%, #0b254f 100%);
     }
 
-    /* Handwriting Floating Text */
     .float-hand {
       font-family: 'Caveat', cursive;
       transform: rotate(-6deg);
@@ -158,517 +170,1148 @@
     html.dark .float-hand {
       text-shadow: 0 2px 10px rgba(0,0,0,0.7);
     }
+
+    .page-view { display: none; animation: fadeInView 0.32s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Toggle Switch Styling (For Settings Screen) */
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: var(--primary);
+    }
+    .toggle-checkbox:checked + .toggle-label .toggle-dot {
+      transform: translateX(22px);
+    }
+
+    /* Modals */
+    .modal-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-panel { transform: scale(0.88) translateY(20px); opacity: 0; transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease; }
+    .modal-backdrop.open .modal-panel { transform: scale(1) translateY(0); opacity: 1; }
+
+    .skill-btn { transition: transform 0.22s ease, box-shadow 0.22s ease; cursor: pointer; }
+    .skill-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 10px 20px rgba(11, 92, 255, 0.16); }
+
+    /* Color Swatch Ring */
+    .color-swatch.active {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--primary);
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-blue-600 selection:text-white">
+<body data-accent="blue" class="antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- ==================== 1. STICKY TOP NAVIGATION BAR ==================== -->
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-50 px-2 sm:px-4 pt-2 sm:pt-3 pb-1">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
-
-      <!-- Main Glass Pill Container (Logo + Links) -->
-      <div class="glass-nav rounded-full px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between flex-1 min-w-0">
-        <!-- Left: Avatar + Name -->
-        <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+    <div class="max-w-7xl mx-auto">
+      <div class="glass-nav rounded-full px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
+        <!-- प्रोफाइल फोटो र नाम -->
+        <button onclick="switchView('home')" class="flex items-center gap-2.5 shrink-0 group text-left">
           <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-blue-500 shadow-sm bg-blue-100 shrink-0">
-            <img src="https://placehold.co/128x128/0b5cff/ffffff?text=SBR" alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
+            <img src="sattya.jpg"
+                 onerror="this.onerror=null; this.src='https://placehold.co/128x128/0b5cff/ffffff?text=SBR';"
+                 alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
           </div>
           <div class="leading-tight">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 transition">Sattya Bahadur Rokaya</div>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 transition" data-profile="name">Sattya Bahadur Rokaya</div>
             <div class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-blue-200">सत्य बहादुर रोकाया</div>
           </div>
-        </a>
+        </button>
 
-        <!-- Center: Desktop Pill Nav Links -->
-        <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5 mx-2">
-          <a href="#home" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-b from-blue-500 to-blue-700 text-white text-xs font-semibold shadow-md">
+        <!-- डेस्कटप मेनु बटनहरू (Gear icon हटाइएको र Terms पछाडि Setting थपिएको) -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5">
+          <button onclick="switchView('home')" data-nav="home" class="nav-pill active flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
             <i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span>
-          </a>
-          <a href="#about" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+          </button>
+          <button onclick="switchView('about')" data-nav="about" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
             <i class="fa-solid fa-user"></i> <span data-i18n="nav_about">About</span>
-          </a>
-          <a href="#apps" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+          </button>
+          <button onclick="switchView('apps')" data-nav="apps" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
             <i class="fa-solid fa-grip"></i> <span data-i18n="nav_apps">Apps</span>
-          </a>
-          <a href="#services" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+          </button>
+          <button onclick="switchView('services')" data-nav="services" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
             <i class="fa-solid fa-wrench"></i> <span data-i18n="nav_services">Services</span>
-          </a>
-          <button onclick="openModal('contactModal')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+          </button>
+          <button onclick="switchView('contact')" data-nav="contact" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
             <i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contact">Contact</span>
           </button>
-          <button onclick="openInfoModal('Privacy Policy', 'This portfolio respects your privacy. No personal data is collected or tracked without your consent.')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+          <button onclick="switchView('privacy')" data-nav="privacy" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
             <i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy</span>
           </button>
-          <button onclick="openInfoModal('Terms of Service', 'All services and app downloads are provided directly by Sattya Bahadur Rokaya from Mudkechula-8, Okta, Dolpa, Nepal.')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+          <button onclick="switchView('terms')" data-nav="terms" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
             <i class="fa-solid fa-file-lines"></i> <span data-i18n="nav_terms">Terms</span>
+          </button>
+          <button onclick="switchView('settings')" data-nav="settings" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
+            <i class="fa-solid fa-sliders"></i> <span data-i18n="nav_settings">Setting</span>
           </button>
         </nav>
 
-        <!-- Mobile Hamburger Button -->
-        <button id="menuBtn" aria-label="Open menu" class="lg:hidden w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow hover:bg-blue-700 transition">
+        <!-- मोबाइल ह्याम्बर्गर बटन -->
+        <button id="menuBtn" aria-label="Open menu" class="lg:hidden w-9 h-9 rounded-full accent-header text-white flex items-center justify-center shadow transition">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
-
-      <!-- Right Utility Pill (Theme Switcher + Language Dropdown) -->
-      <div class="glass-nav rounded-full px-2 sm:px-3 py-1.5 sm:py-2 hidden sm:flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Theme Buttons -->
-        <button onclick="setTheme('light')" title="Light Mode" class="w-7 h-7 rounded-full flex items-center justify-center text-amber-500 hover:bg-amber-100 dark:hover:bg-slate-700 transition">
-          <i class="fa-solid fa-sun text-sm"></i>
-        </button>
-        <button onclick="setTheme('dark')" title="Dark Mode" class="w-7 h-7 rounded-full flex items-center justify-center text-blue-700 dark:text-sky-300 hover:bg-blue-100 dark:hover:bg-slate-700 transition">
-          <i class="fa-solid fa-moon text-sm"></i>
-        </button>
-        <button onclick="setTheme('auto')" title="Auto Theme" class="w-7 h-7 rounded-full flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-          <i class="fa-solid fa-gear text-sm"></i>
-        </button>
-
-        <span class="w-px h-5 bg-slate-300 dark:bg-slate-600 mx-0.5"></span>
-
-        <!-- Nepal Flag + Language Selector -->
-        <div class="flex items-center gap-1.5">
-          <!-- Crisp Inline Nepal Flag SVG -->
-          <svg class="w-4 h-5 shrink-0" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nepal Flag">
-            <path d="M1 1L18 11H8L20 22H1V1Z" fill="#DC143C" stroke="#003893" stroke-width="2" stroke-linejoin="round"/>
-            <circle cx="6.5" cy="9" r="2.2" fill="#fff"/>
-            <circle cx="6.5" cy="18" r="2.8" fill="#fff"/>
-          </svg>
-          <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-transparent text-xs font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer pr-1">
-            <option value="ne" class="text-slate-900">नेपाली</option>
-            <option value="en" selected class="text-slate-900">English</option>
-            <option value="hi" class="text-slate-900">हिन्दी</option>
-          </select>
-        </div>
-      </div>
     </div>
 
-    <!-- Mobile Drawer Menu -->
+    <!-- मोबाइल मेनु ड्रअर -->
     <div id="mobileMenu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto glass-nav rounded-2xl p-4 shadow-xl">
-      <div class="grid grid-cols-2 gap-2 mb-3">
-        <a href="#home" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
-        <a href="#about" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-user"></i> <span data-i18n="nav_about">About</span></a>
-        <a href="#apps" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-grip"></i> <span data-i18n="nav_apps">Apps</span></a>
-        <a href="#services" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-wrench"></i> <span data-i18n="nav_services">Services</span></a>
-        <button onclick="toggleMobileMenu(); openModal('contactModal')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contact">Contact</span></button>
-        <button onclick="toggleMobileMenu(); openInfoModal('Privacy Policy', 'This portfolio respects your privacy. No personal data is collected or tracked without your consent.')" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy</span></button>
-      </div>
-      <!-- Mobile Theme + Language Row -->
-      <div class="flex sm:hidden items-center justify-between pt-3 border-t border-slate-300 dark:border-slate-700">
-        <div class="flex items-center gap-2">
-          <button onclick="setTheme('light')" class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-sun"></i></button>
-          <button onclick="setTheme('dark')" class="w-8 h-8 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center"><i class="fa-solid fa-moon"></i></button>
-          <button onclick="setTheme('auto')" class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-gear"></i></button>
-        </div>
-        <select onchange="changeLanguage(this.value)" class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 text-xs font-bold text-slate-900 dark:text-white border border-slate-300 dark:border-slate-600">
-          <option value="ne">नेपाली</option>
-          <option value="en" selected>English</option>
-          <option value="hi">हिन्दी</option>
-        </select>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="switchView('home'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></button>
+        <button onclick="switchView('about'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-user"></i> <span data-i18n="nav_about">About</span></button>
+        <button onclick="switchView('apps'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-grip"></i> <span data-i18n="nav_apps">Apps</span></button>
+        <button onclick="switchView('services'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-wrench"></i> <span data-i18n="nav_services">Services</span></button>
+        <button onclick="switchView('contact'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contact">Contact</span></button>
+        <button onclick="switchView('privacy'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy</span></button>
+        <button onclick="switchView('terms'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-file-lines"></i> <span data-i18n="nav_terms">Terms</span></button>
+        <button onclick="switchView('settings'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-sliders"></i> <span data-i18n="nav_settings">Setting</span></button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 2. HERO SECTION ==================== -->
-  <section id="home" class="hero-bg relative mt-1">
-    <!-- Stylized Himalayan Mountain SVG Backdrop -->
-    <svg class="absolute bottom-0 left-0 w-full h-44 sm:h-64 md:h-80 pointer-events-none opacity-85" viewBox="0 0 1440 320" preserveAspectRatio="none">
-      <!-- Distant Snow Peaks -->
-      <path fill="#e8f4ff" d="M0,224L120,160L240,200L360,110L490,190L620,85L760,175L900,95L1060,180L1200,105L1340,170L1440,130L1440,320L0,320Z"/>
-      <!-- Mid Mountain Ridge -->
-      <path fill="#7fb5e8" fill-opacity="0.55" d="M0,256L160,195L320,235L480,165L650,225L840,145L1000,210L1160,155L1320,215L1440,180L1440,320L0,320Z"/>
-      <!-- Green Foothills (Dolpa Aesthetic) -->
-      <path fill="#2d6a4f" fill-opacity="0.72" d="M0,290L180,250L380,275L580,245L780,270L980,235L1180,265L1360,230L1440,255L1440,320L0,320Z"/>
-      <!-- Smooth Sky Curve Transition -->
-      <path fill="var(--bg-page)" d="M0,305 Q360,275 720,302 T1440,290 L1440,320 L0,320 Z"/>
-    </svg>
+  <!-- ==================== MAIN CONTENT (MULTI-VIEW SPA) ==================== -->
+  <main>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-10 sm:pb-14">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <!-- ================================================================= -->
+    <!-- VIEW 1: HOME PAGE                                                 -->
+    <!-- ================================================================= -->
+    <div id="view-home" class="page-view active">
+      <section class="hero-bg relative mt-1">
+        <svg class="absolute bottom-0 left-0 w-full h-44 sm:h-64 md:h-80 pointer-events-none opacity-85" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="#e8f4ff" d="M0,224L120,160L240,200L360,110L490,190L620,85L760,175L900,95L1060,180L1200,105L1340,170L1440,130L1440,320L0,320Z"/>
+          <path fill="#7fb5e8" fill-opacity="0.55" d="M0,256L160,195L320,235L480,165L650,225L840,145L1000,210L1160,155L1320,215L1440,180L1440,320L0,320Z"/>
+          <path fill="#2d6a4f" fill-opacity="0.72" d="M0,290L180,250L380,275L580,245L780,270L980,235L1180,265L1360,230L1440,255L1440,320L0,320Z"/>
+          <path fill="var(--bg-page)" d="M0,305 Q360,275 720,302 T1440,290 L1440,320 L0,320 Z"/>
+        </svg>
 
-        <!-- Left Column: Identity, Tagline, Location & CTAs -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="flex items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-2">
-            <!-- Nepal Flag SVG -->
-            <svg class="w-10 h-12 sm:w-12 sm:h-16 shrink-0 drop-shadow-md" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nepal Flag">
-              <path d="M1 1L18 11H8L20 22H1V1Z" fill="#DC143C" stroke="#003893" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="6.5" cy="9" r="2.2" fill="#fff"/>
-              <circle cx="6.5" cy="18" r="2.8" fill="#fff"/>
-            </svg>
-            <div>
-              <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#0a236b] dark:text-white tracking-tight leading-tight drop-shadow-sm">
-                Sattya Bahadur Rokaya
-              </h1>
-              <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0b2a82] dark:text-sky-300 mt-0.5 leading-snug">
-                सत्य बहादुर रोकाया
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-10 sm:pb-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <div class="flex items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-2">
+                <svg class="w-10 h-12 sm:w-12 sm:h-16 shrink-0 drop-shadow-md" viewBox="0 0 24 30" fill="none">
+                  <path d="M1 1L18 11H8L20 22H1V1Z" fill="#DC143C" stroke="#003893" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="6.5" cy="9" r="2.2" fill="#fff"/>
+                  <circle cx="6.5" cy="18" r="2.8" fill="#fff"/>
+                </svg>
+                <div>
+                  <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#0a236b] dark:text-white tracking-tight leading-tight drop-shadow-sm" data-profile="name">
+                    Sattya Bahadur Rokaya
+                  </h1>
+                  <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0b2a82] dark:text-sky-300 mt-0.5 leading-snug">
+                    सत्य बहादुर रोकाया
+                  </div>
+                </div>
+              </div>
+
+              <div class="rainbow-bar w-full max-w-lg mx-auto lg:mx-0 my-3.5"></div>
+
+              <p class="text-sm sm:text-base md:text-[17px] font-bold text-slate-900 dark:text-slate-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                Flutter &amp; Android App Developer <span class="accent-text">|</span>
+                Electrical &amp; Solar Wiring Technician <span class="accent-text">|</span>
+                Mobile Repair Specialist <span class="accent-text">|</span>
+                Digital Creator
+              </p>
+
+              <div class="mt-3 flex items-start justify-center lg:justify-start gap-2 text-xs sm:text-sm font-semibold text-[#0c234d] dark:text-blue-100">
+                <i class="fa-solid fa-location-dot text-red-600 text-lg mt-0.5 shrink-0"></i>
+                <span data-profile="location">Mudkechula Rural Municipality - 8, Okta, Dolpa, Karnali Province, Nepal (21400)</span>
+              </div>
+
+              <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                <button onclick="switchView('apps')" class="btn-pill-green w-full sm:w-auto px-6 py-3 rounded-full text-white flex items-center justify-center gap-3 transition">
+                  <i class="fa-brands fa-google-play text-2xl"></i>
+                  <div class="text-left leading-tight">
+                    <div class="text-sm sm:text-base font-extrabold" data-i18n="hero_app_btn">My Released App</div>
+                    <div class="text-[11px] font-medium opacity-95">View on Google Play <i class="fa-solid fa-arrow-right ml-0.5"></i></div>
+                  </div>
+                </button>
+
+                <a href="https://wa.me/9779842350426" target="_blank" rel="noopener" data-config-href="whatsappUrl" class="btn-pill-primary w-full sm:w-auto px-6 py-3 rounded-full text-white flex items-center justify-center gap-3 transition">
+                  <i class="fa-brands fa-whatsapp text-2xl"></i>
+                  <div class="text-left leading-tight">
+                    <div class="text-sm sm:text-base font-extrabold" data-i18n="hero_contact_btn">WhatsApp Contact</div>
+                    <div class="text-[11px] font-medium opacity-95" data-config-text="phone">9842350426</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+              <div class="float-hand absolute top-0 right-2 sm:right-6 lg:-right-2 z-20 text-3xl sm:text-4xl font-bold text-[#0b2a82] dark:text-sky-300 leading-[0.9] text-center select-none">
+                Innovate<br/>Create<br/>Serve
+                <div class="w-16 h-1 bg-gradient-to-r from-red-500 to-blue-600 rounded-full mx-auto mt-1"></div>
+              </div>
+
+              <div class="relative w-64 sm:w-72 md:w-80 aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl bg-gradient-to-b from-sky-200 to-blue-900">
+                <img src="sattyahimal.jpg"
+                     onerror="this.onerror=null; this.src='https://placehold.co/640x800/0b2a82/ffffff?text=sattyahimal.jpg';"
+                     alt="Sattya Bahadur Rokaya in Dolpa" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Released App & Our Services -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 relative z-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- Left: Contact Nepal Card -->
+          <div class="lg:col-span-5 relative pt-4 flex">
+            <div class="absolute top-0 left-5 z-10 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-5 py-1.5 rounded-full text-sm font-extrabold shadow-md flex items-center gap-2 border-2 border-white">
+              <span data-i18n="released_app">My Released App</span>
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="surface-card w-full rounded-[24px] p-5 sm:p-6 pt-8 border-2 border-green-500 flex flex-col justify-between">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+                  <div class="flex items-center gap-3">
+                    <img src="contact Nepal.jpg"
+                         onerror="this.onerror=null; this.src='https://placehold.co/128x128/16a34a/ffffff?text=CN';"
+                         alt="Contact Nepal Logo" class="w-16 h-16 rounded-2xl object-cover shadow-lg border-2 border-white shrink-0" />
+                    <div>
+                      <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Contact Nepal</h2>
+                      <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">by Sattya Bahadur Rokaya</p>
+                    </div>
+                  </div>
+                  <p class="mt-2.5 text-[11px] font-bold text-slate-700 dark:text-slate-200 tracking-tight">
+                    Scan • Connect • Recharge • Donate
+                  </p>
+                </div>
+
+                <ul class="space-y-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> QR Scan</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Wi-Fi Connect</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> NTC/Ncell Recharge</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Offline Saved Numbers</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Local Favorites</li>
+                  <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Multi-Language</li>
+                </ul>
+              </div>
+
+              <div class="mt-5 flex justify-center">
+                <a href="https://play.google.com/store/apps/details?id=com.sttya.contactnepl" target="_blank" rel="noopener"
+                   data-config-href="playStoreUrl"
+                   class="inline-flex items-center gap-3 bg-black hover:bg-slate-900 text-white px-5 py-2.5 rounded-xl border border-slate-600 shadow-lg transition transform hover:-translate-y-0.5">
+                  <i class="fa-brands fa-google-play text-2xl text-emerald-400"></i>
+                  <div class="text-left leading-none">
+                    <div class="text-[9px] uppercase tracking-wider text-slate-300">GET IT ON</div>
+                    <div class="text-lg font-bold tracking-tight mt-0.5">Google Play</div>
+                  </div>
+                </a>
               </div>
             </div>
           </div>
 
-          <!-- Colorful Gradient Divider -->
-          <div class="rainbow-bar w-full max-w-lg mx-auto lg:mx-0 my-3.5"></div>
+          <!-- Right: Our Services 5-Card Grid -->
+          <div class="lg:col-span-7 relative pt-4 flex">
+            <div class="absolute top-0 left-5 z-10 accent-header text-white px-5 py-1.5 rounded-full text-sm font-extrabold shadow-md flex items-center gap-2 border-2 border-white">
+              <i class="fa-solid fa-star text-yellow-300"></i>
+              <span data-i18n="our_services">Our Services</span>
+            </div>
 
-          <!-- Tagline -->
-          <p class="text-sm sm:text-base md:text-[17px] font-bold text-slate-900 dark:text-slate-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Flutter &amp; Android App Developer <span class="text-blue-600 dark:text-sky-400">|</span>
-            Electrical &amp; Solar Wiring Technician <span class="text-blue-600 dark:text-sky-400">|</span>
-            Mobile Repair Specialist <span class="text-blue-600 dark:text-sky-400">|</span>
-            Dolpa Creator
-          </p>
+            <div class="surface-card w-full rounded-[24px] p-4 sm:p-5 pt-8 flex flex-col justify-center">
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+                <div class="svc-card svc-yellow rounded-2xl p-3 flex flex-col items-center text-center justify-between">
+                  <div class="w-11 h-11 rounded-full bg-amber-400 text-white flex items-center justify-center shadow mb-2"><i class="fa-solid fa-bolt text-lg"></i></div>
+                  <div>
+                    <h3 class="text-xs font-extrabold text-slate-900 dark:text-amber-100 leading-tight">Electrical Wiring</h3>
+                    <p class="text-[10px] font-semibold text-slate-700 dark:text-amber-200/80 mt-1">(House • School • Office)</p>
+                  </div>
+                  <button onclick="openDetailModal('service_electrical')" class="mt-3 w-full py-1.5 px-2 rounded-full accent-header text-white text-[10px] font-bold transition shadow">Learn More</button>
+                </div>
 
-          <!-- Location -->
-          <div class="mt-3 flex items-start justify-center lg:justify-start gap-2 text-xs sm:text-sm font-semibold text-[#0c234d] dark:text-blue-100">
-            <i class="fa-solid fa-location-dot text-red-600 text-lg mt-0.5 shrink-0"></i>
-            <span>Mudkechula Rural Municipality - 8, Okta, Dolpa,<br class="hidden sm:inline" /> Karnali Province, Nepal (Postal Code: 21400)</span>
-          </div>
+                <div class="svc-card svc-green rounded-2xl p-3 flex flex-col items-center text-center justify-between">
+                  <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow mb-2"><i class="fa-solid fa-solar-panel text-lg"></i></div>
+                  <div>
+                    <h3 class="text-xs font-extrabold text-slate-900 dark:text-emerald-100 leading-tight">Solar Wiring &amp; Setup</h3>
+                    <p class="text-[10px] font-semibold text-slate-700 dark:text-emerald-200/80 mt-1">(Panel • Battery • Inverter)</p>
+                  </div>
+                  <button onclick="openDetailModal('service_solar')" class="mt-3 w-full py-1.5 px-2 rounded-full accent-header text-white text-[10px] font-bold transition shadow">Learn More</button>
+                </div>
 
-          <!-- Two Pill CTA Buttons -->
-          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
-            <a href="#apps" class="btn-pill-green w-full sm:w-auto px-6 py-3 rounded-full text-white flex items-center justify-center gap-3 transition">
-              <i class="fa-brands fa-google-play text-2xl"></i>
-              <div class="text-left leading-tight">
-                <div class="text-sm sm:text-base font-extrabold" data-i18n="hero_app_btn">My Released App</div>
-                <div class="text-[11px] font-medium opacity-95">View on Google Play <i class="fa-solid fa-arrow-right ml-0.5"></i></div>
+                <div class="svc-card svc-purple rounded-2xl p-3 flex flex-col items-center text-center justify-between">
+                  <div class="w-11 h-11 rounded-full bg-purple-600 text-white flex items-center justify-center shadow mb-2"><i class="fa-solid fa-code text-base"></i></div>
+                  <div>
+                    <h3 class="text-xs font-extrabold text-slate-900 dark:text-purple-100 leading-tight">Android / Flutter App Dev</h3>
+                    <p class="text-[10px] font-semibold text-slate-700 dark:text-purple-200/80 mt-1">(Custom Mobile Apps)</p>
+                  </div>
+                  <button onclick="openDetailModal('service_app')" class="mt-3 w-full py-1.5 px-2 rounded-full accent-header text-white text-[10px] font-bold transition shadow">Learn More</button>
+                </div>
+
+                <div class="svc-card svc-cyan rounded-2xl p-3 flex flex-col items-center text-center justify-between">
+                  <div class="w-11 h-11 rounded-full bg-sky-500 text-white flex items-center justify-center shadow mb-2"><i class="fa-solid fa-screwdriver-wrench text-base"></i></div>
+                  <div>
+                    <h3 class="text-xs font-extrabold text-slate-900 dark:text-sky-100 leading-tight">Mobile Repair</h3>
+                    <p class="text-[10px] font-semibold text-slate-700 dark:text-sky-200/80 mt-1">(Flashing, FRP, Display/Battery)</p>
+                  </div>
+                  <button onclick="openDetailModal('service_mobile')" class="mt-3 w-full py-1.5 px-2 rounded-full accent-header text-white text-[10px] font-bold transition shadow">Learn More</button>
+                </div>
+
+                <div class="svc-card svc-pink rounded-2xl p-3 flex flex-col items-center text-center justify-between col-span-2 sm:col-span-1">
+                  <div class="w-11 h-11 rounded-full bg-pink-500 text-white flex items-center justify-center shadow mb-2"><i class="fa-solid fa-palette text-base"></i></div>
+                  <div>
+                    <h3 class="text-xs font-extrabold text-slate-900 dark:text-pink-100 leading-tight">Graphic Design</h3>
+                    <p class="text-[10px] font-semibold text-slate-700 dark:text-pink-200/80 mt-1">(Certificates &amp; Invitations)</p>
+                  </div>
+                  <button onclick="openDetailModal('service_graphic')" class="mt-3 w-full py-1.5 px-2 rounded-full accent-header text-white text-[10px] font-bold transition shadow">Learn More</button>
+                </div>
               </div>
-            </a>
-
-            <button onclick="openModal('contactModal')" class="btn-pill-blue w-full sm:w-auto px-6 py-3 rounded-full text-white flex items-center justify-center gap-3 transition">
-              <i class="fa-solid fa-user text-xl"></i>
-              <div class="text-left leading-tight">
-                <div class="text-sm sm:text-base font-extrabold" data-i18n="hero_contact_btn">Contact Me</div>
-                <div class="text-[11px] font-medium opacity-95">Let's Connect <i class="fa-solid fa-arrow-right ml-0.5"></i></div>
+              <div class="mt-3 text-right">
+                <button onclick="switchView('services')" class="text-xs font-bold accent-text hover:underline">View All Services <i class="fa-solid fa-arrow-right ml-0.5"></i></button>
               </div>
-            </button>
+            </div>
           </div>
         </div>
+      </section>
 
-        <!-- Right Column: Hero Portrait Frame + Floating Script -->
-        <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
-          <!-- Floating Handwritten Text -->
-          <div class="float-hand absolute top-0 right-2 sm:right-6 lg:-right-2 z-20 text-3xl sm:text-4xl font-bold text-[#0b2a82] dark:text-sky-300 leading-[0.9] text-center select-none">
-            Innovate<br/>Create<br/>Serve
-            <div class="w-16 h-1 bg-gradient-to-r from-red-500 to-blue-600 rounded-full mx-auto mt-1"></div>
+      <!-- About Me, My Projects (Sattya Bahadur Rokaya FB & TikTok) & Quick Links Row -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-4 surface-card rounded-[24px] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5 mb-3.5">
+                <span class="w-8 h-8 rounded-lg accent-header text-white flex items-center justify-center shadow-sm"><i class="fa-solid fa-user"></i></span>
+                <h2 class="text-lg font-extrabold text-blue-900 dark:text-white" data-i18n="about_me">About Me</h2>
+              </div>
+              <div class="flex gap-3.5 items-start">
+                <div class="w-24 sm:w-28 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-blue-200 shadow shrink-0 bg-blue-100">
+                  <img src="sattya.jpg"
+                       onerror="this.onerror=null; this.src='https://placehold.co/320x400/0b5cff/ffffff?text=sattya.jpg';"
+                       alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
+                </div>
+                <p class="text-xs sm:text-[13px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+                  Hi! I am <strong class="text-slate-900 dark:text-white">Sattya Bahadur Rokaya</strong>, from Mudkechula Rural Municipality - 8, Okta, Dolpa. I am a Mobile App Developer, Electrical &amp; Solar Wiring Technician, Mobile Repair Specialist and Digital Content Creator.
+                </p>
+              </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button onclick="switchView('about')" class="px-5 py-2 rounded-full accent-header text-white text-xs font-bold shadow transition">Read More <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
           </div>
 
-          <!-- Stylish Portrait Placeholder (Swap src with your cutout PNG) -->
-          <div class="relative w-64 sm:w-72 md:w-80 aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl bg-gradient-to-b from-sky-200 to-blue-900">
-            <img
-              src="https://placehold.co/640x800/0b2a82/ffffff?text=Hero+Portrait%0A(Swap+Photo)"
-              alt="Sattya Bahadur Rokaya Portrait"
-              class="w-full h-full object-cover"
-            />
+          <div class="lg:col-span-5 surface-card rounded-[24px] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5 mb-3.5">
+                <span class="w-8 h-8 rounded-lg accent-header text-white flex items-center justify-center shadow-sm"><i class="fa-solid fa-code"></i></span>
+                <h2 class="text-lg font-extrabold text-blue-900 dark:text-white" data-i18n="my_projects">My Projects &amp; Profile</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col items-center text-center justify-between">
+                  <img src="contact Nepal.jpg" onerror="this.onerror=null; this.src='https://placehold.co/128x128/16a34a/ffffff?text=CN';" alt="Contact Nepal" class="w-14 h-14 rounded-2xl object-cover shadow mb-2" />
+                  <div>
+                    <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Contact Nepal</h3>
+                    <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Connect • Recharge • Scan</p>
+                    <div class="mt-1 flex items-center justify-center gap-0.5 text-amber-400 text-xs">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                      <span class="text-slate-800 dark:text-slate-200 font-bold ml-1">4.8</span>
+                    </div>
+                  </div>
+                  <a href="https://play.google.com/store/apps/details?id=com.sttya.contactnepl" target="_blank" rel="noopener" data-config-href="playStoreUrl" class="mt-3 w-full py-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-[11px] font-bold shadow transition">View on Play Store <i class="fa-solid fa-arrow-right ml-0.5"></i></a>
+                </div>
+
+                <!-- Sattya Bahadur Rokaya Facebook & TikTok Card -->
+                <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col items-center text-center justify-between">
+                  <div class="w-14 h-14 rounded-full overflow-hidden mb-2 border-2 border-blue-500 shadow">
+                    <img src="sattya.jpg" onerror="this.onerror=null; this.src='https://placehold.co/128x128/0b5cff/ffffff?text=SBR';" alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-extrabold text-blue-900 dark:text-sky-300 leading-tight">Sattya Bahadur Rokaya</h3>
+                    <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Official Facebook &amp; TikTok</p>
+                  </div>
+                  <div class="mt-3 w-full space-y-1.5">
+                    <a href="https://www.facebook.com/share/1E1Rx19UNC/" target="_blank" rel="noopener" data-config-href="facebookUrl" class="block w-full py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold shadow transition"><i class="fa-brands fa-facebook mr-1"></i> Facebook Profile</a>
+                    <a href="https://www.tiktok.com/@sattyabahadurrokaya?_r=1&_t=ZS-9Ccc2MXY54y" target="_blank" rel="noopener" data-config-href="tiktokUrl" class="block w-full py-1.5 rounded-full bg-slate-900 hover:bg-black text-white text-[11px] font-bold shadow transition"><i class="fa-brands fa-tiktok mr-1"></i> TikTok Profile</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 quick-links-card rounded-[24px] p-5 text-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-4">
+                <i class="fa-solid fa-link text-sky-300 text-lg"></i>
+                <h2 class="text-lg font-extrabold" data-i18n="quick_links">Quick Links</h2>
+              </div>
+              <div class="space-y-2.5">
+                <a href="https://www.facebook.com/share/1E1Rx19UNC/" target="_blank" rel="noopener" data-config-href="facebookUrl" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+                  <i class="fa-brands fa-facebook text-blue-500 text-xl bg-white rounded-md px-1 py-0.5"></i> Facebook
+                </a>
+                <a href="https://www.tiktok.com/@sattyabahadurrokaya?_r=1&_t=ZS-9Ccc2MXY54y" target="_blank" rel="noopener" data-config-href="tiktokUrl" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+                  <i class="fa-brands fa-tiktok text-slate-900 text-xl bg-white rounded-md px-1 py-0.5"></i> TikTok
+                </a>
+                <a href="https://wa.me/9779842350426" target="_blank" rel="noopener" data-config-href="whatsappUrl" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+                  <i class="fa-brands fa-whatsapp text-green-500 text-xl bg-white rounded-md px-1 py-0.5"></i> WhatsApp
+                </a>
+                <a href="https://youtube.com" target="_blank" rel="noopener" data-config-href="youtubeUrl" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+                  <i class="fa-brands fa-youtube text-red-500 text-xl bg-white rounded-md px-1 py-0.5"></i> YouTube
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener" data-config-href="githubUrl" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
+                  <i class="fa-brands fa-github text-slate-900 text-xl bg-white rounded-md px-1 py-0.5"></i> GitHub
+                </a>
+              </div>
+            </div>
+            <div class="mt-4 text-center font-script text-2xl text-amber-300 tracking-wide">Stay Connected with Me</div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- Thank You Banner -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
+        <div class="thank-you-banner rounded-[24px] p-6 sm:p-8 border border-white/80 dark:border-blue-500/30 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <div class="relative z-10 flex flex-col items-center md:items-start mx-auto md:mx-0">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-heart text-red-500 text-3xl animate-pulse"></i>
+              <h2 class="font-script text-4xl sm:text-5xl font-bold text-[#0a236b] dark:text-white" data-i18n="thank_you">Thank You!</h2>
+            </div>
+            <p class="mt-1 text-xs sm:text-sm font-bold text-[#0c234d] dark:text-blue-100 max-w-xl">
+              For visiting my website. Together we can build a smarter and more connected Dolpa 🇳🇵
+            </p>
+          </div>
+          <button onclick="switchView('apps')" class="relative z-10 btn-pill-primary px-6 py-2.5 rounded-full text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shrink-0 transition">
+            <i class="fa-solid fa-rocket"></i> Explore My Work <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
     </div>
-  </section>
 
-  <!-- ==================== 3. MY RELEASED APP & OUR SERVICES ROW ==================== -->
-  <section id="apps" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 relative z-20">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-      <!-- Left Card: My Released App (5 cols) -->
-      <div class="lg:col-span-5 relative pt-4 flex">
-        <!-- Floating Green Header Pill -->
-        <div class="absolute top-0 left-5 z-10 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-5 py-1.5 rounded-full text-sm font-extrabold shadow-md flex items-center gap-2 border-2 border-white">
-          <span data-i18n="released_app">My Released App</span>
-          <i class="fa-solid fa-circle-check"></i>
+    <!-- ================================================================= -->
+    <!-- VIEW 2: ABOUT ME PAGE                                             -->
+    <!-- ================================================================= -->
+    <div id="view-about" class="page-view">
+      <section class="hero-bg relative mt-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full accent-header text-white text-xl sm:text-2xl font-extrabold shadow-lg border-2 border-white">
+                <i class="fa-solid fa-user"></i> About Me
+              </span>
+              <h2 class="mt-3 font-script text-3xl sm:text-4xl font-bold text-[#0a236b] dark:text-white">
+                Let me introduce <span class="text-red-600">myself...</span>
+              </h2>
+              <p class="mt-3 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed max-w-2xl">
+                Hi! I am <strong>Sattya Bahadur Rokaya</strong>, from Mudkechula Rural Municipality - 8, Okta, Dolpa. I am a Mobile App Developer, Electrical &amp; Solar Wiring Technician, Mobile Repair Specialist and Digital Creator. I use Flutter and Dart to build modern Android apps with clean UI and multi-language support. I handle house, school and office electrical wiring as well as solar wiring, and mobile repair (flashing, FRP, display &amp; battery replacement).
+              </p>
+              <div class="mt-3 font-script text-3xl text-blue-800 dark:text-sky-300">Sattya Bahadur Rokaya</div>
+            </div>
+            <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+              <div class="float-hand absolute top-0 right-2 z-20 text-2xl sm:text-3xl font-bold text-[#0b2a82] dark:text-sky-300 text-center">
+                Dream Big,<br/>Work Hard,<br/>Achieve More...
+              </div>
+              <div class="w-60 sm:w-72 aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
+                <img src="sattyahimal.jpg" onerror="this.onerror=null; this.src='https://placehold.co/640x800/0b2a82/ffffff?text=sattyahimal.jpg';" alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="surface-card w-full rounded-[24px] p-5 sm:p-6 pt-8 border-2 border-green-500 flex flex-col justify-between">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-            <!-- App Identity -->
-            <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
-              <div class="flex items-center gap-3">
-                <!-- Contact Nepal App Icon Badge -->
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 to-green-600 shadow-lg flex items-center justify-center border-2 border-white shrink-0">
-                  <svg class="w-10 h-11" viewBox="0 0 24 30" fill="none">
-                    <path d="M2 2L18 11H9L20 22H2V2Z" fill="#DC143C" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-                    <circle cx="7" cy="9" r="2" fill="#fff"/>
-                    <circle cx="7" cy="18" r="2.5" fill="#fff"/>
-                  </svg>
-                </div>
-                <div>
-                  <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Contact Nepal</h2>
-                  <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">by Sattya Bahadur Rokaya</p>
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 surface-card rounded-[24px] p-5">
+            <div class="accent-header text-white px-4 py-2 rounded-xl font-extrabold flex items-center justify-between gap-2 mb-4 shadow">
+              <span><i class="fa-solid fa-star text-yellow-300 mr-1.5"></i> My Skills</span>
+              <span class="text-[10px] font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">Tap any skill</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <button onclick="openDetailModal('skill_flutter')" class="skill-btn bg-sky-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-sky-200 dark:border-slate-700">
+                <i class="fa-solid fa-layer-group text-2xl text-sky-500 mb-1"></i>
+                <div class="text-xs font-bold">Flutter</div>
+              </button>
+              <button onclick="openDetailModal('skill_dart')" class="skill-btn bg-blue-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-blue-200 dark:border-slate-700">
+                <i class="fa-solid fa-diamond text-2xl text-blue-600 mb-1"></i>
+                <div class="text-xs font-bold">Dart</div>
+              </button>
+              <button onclick="openDetailModal('skill_android')" class="skill-btn bg-green-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-green-200 dark:border-slate-700">
+                <i class="fa-brands fa-android text-2xl text-green-600 mb-1"></i>
+                <div class="text-xs font-bold">Android Dev</div>
+              </button>
+              <button onclick="openDetailModal('skill_electrical')" class="skill-btn bg-amber-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-amber-200 dark:border-slate-700">
+                <i class="fa-solid fa-bolt text-2xl text-amber-500 mb-1"></i>
+                <div class="text-xs font-bold">Electrical Wiring</div>
+              </button>
+              <button onclick="openDetailModal('skill_solar')" class="skill-btn bg-emerald-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-emerald-200 dark:border-slate-700">
+                <i class="fa-solid fa-solar-panel text-2xl text-emerald-600 mb-1"></i>
+                <div class="text-xs font-bold">Solar &amp; Inverter</div>
+              </button>
+              <button onclick="openDetailModal('skill_mobile')" class="skill-btn bg-cyan-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-cyan-200 dark:border-slate-700">
+                <i class="fa-solid fa-mobile-screen-button text-2xl text-cyan-600 mb-1"></i>
+                <div class="text-xs font-bold">Mobile Repair</div>
+              </button>
+              <button onclick="openDetailModal('skill_uiux')" class="skill-btn bg-purple-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-purple-200 dark:border-slate-700">
+                <i class="fa-solid fa-palette text-2xl text-purple-600 mb-1"></i>
+                <div class="text-xs font-bold">UI/UX Design</div>
+              </button>
+              <button onclick="openDetailModal('skill_video')" class="skill-btn bg-indigo-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-indigo-200 dark:border-slate-700">
+                <i class="fa-solid fa-clapperboard text-2xl text-indigo-600 mb-1"></i>
+                <div class="text-xs font-bold">Video Editing</div>
+              </button>
+              <button onclick="openDetailModal('skill_graphic')" class="skill-btn bg-pink-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-pink-200 dark:border-slate-700">
+                <i class="fa-solid fa-pen-nib text-2xl text-pink-600 mb-1"></i>
+                <div class="text-xs font-bold">Graphic Design</div>
+              </button>
+              <button onclick="openDetailModal('skill_lang')" class="skill-btn bg-sky-50 dark:bg-slate-800 p-3 rounded-2xl text-center border border-sky-200 dark:border-slate-700">
+                <i class="fa-solid fa-globe text-2xl text-blue-500 mb-1"></i>
+                <div class="text-xs font-bold">Nepali &amp; English</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 surface-card rounded-[24px] p-5">
+            <div class="accent-header text-white px-4 py-2 rounded-xl font-extrabold flex items-center gap-2 mb-4 shadow">
+              <i class="fa-solid fa-briefcase"></i> My Experience
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <ul class="space-y-3 border-l-2 border-blue-500 pl-4 text-xs">
+                <li><strong class="block text-sm text-slate-900 dark:text-white">App Development</strong><span class="text-slate-600 dark:text-slate-300">Flutter &amp; Android Apps</span></li>
+                <li><strong class="block text-sm text-slate-900 dark:text-white">Electrical &amp; Solar Work</strong><span class="text-slate-600 dark:text-slate-300">House, School &amp; Office</span></li>
+                <li><strong class="block text-sm text-slate-900 dark:text-white">Mobile Repair</strong><span class="text-slate-600 dark:text-slate-300">Flashing, FRP, Display/Battery</span></li>
+                <li><strong class="block text-sm text-slate-900 dark:text-white">Content Creation</strong><span class="text-slate-600 dark:text-slate-300">Facebook &amp; TikTok Reels</span></li>
+              </ul>
+              <div class="relative rounded-2xl overflow-hidden border-2 border-blue-200 shadow">
+                <img src="sattyahimal.jpg" onerror="this.onerror=null; this.src='https://placehold.co/320x320/0b5cff/ffffff?text=Dolpa';" alt="Dolpa" class="w-full h-44 object-cover" />
+                <div class="absolute bottom-2 left-2 right-2 bg-blue-700/90 text-white text-center text-xs font-bold py-1.5 rounded-full">
+                  <i class="fa-solid fa-mountain mr-1"></i> Dolpa – My Pride
                 </div>
               </div>
-              <p class="mt-2.5 text-[11px] font-bold text-slate-700 dark:text-slate-200 tracking-tight">
-                Scan • Connect • Recharge • Donate
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 3: APPS & PROJECTS PAGE                                      -->
+    <!-- ================================================================= -->
+    <div id="view-apps" class="page-view">
+      <section class="hero-bg relative mt-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full accent-header text-white text-xl sm:text-2xl font-extrabold shadow-lg border-2 border-white">
+              <i class="fa-solid fa-grip"></i> Apps &amp; Projects
+            </span>
+            <h2 class="mt-3 font-script text-3xl sm:text-4xl font-bold text-[#0a236b] dark:text-white">Innovate • Build • Empower</h2>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 max-w-xl">
+              Here are my Android apps and creative projects developed with Flutter &amp; Dart.
+            </p>
+          </div>
+          <div class="float-hand text-3xl font-bold text-[#0b2a82] dark:text-sky-300 text-center">Technology<br/>for a Better<br/>Tomorrow...</div>
+        </div>
+      </section>
+
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
+        <div class="surface-card rounded-[24px] p-6 border-2 border-green-500">
+          <div class="inline-flex items-center gap-2 bg-green-600 text-white px-4 py-1 rounded-full text-xs font-extrabold mb-4"><i class="fa-solid fa-circle-check"></i> RELEASED APP</div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 flex flex-col items-center sm:items-start text-center sm:text-left">
+              <div class="flex items-center gap-4">
+                <img src="contact Nepal.jpg" onerror="this.onerror=null; this.src='https://placehold.co/160x160/16a34a/ffffff?text=CN';" alt="Contact Nepal" class="w-20 h-20 rounded-2xl object-cover shadow-lg border-2 border-white" />
+                <div>
+                  <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Contact Nepal</h3>
+                  <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">by Sattya Bahadur Rokaya</p>
+                  <div class="mt-1 flex items-center gap-1 text-amber-400 text-sm">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    <span class="text-slate-900 dark:text-white font-bold ml-1">4.8</span>
+                  </div>
+                </div>
+              </div>
+              <a href="https://play.google.com/store/apps/details?id=com.sttya.contactnepl" target="_blank" rel="noopener" data-config-href="playStoreUrl" class="mt-4 inline-flex items-center gap-3 bg-black text-white px-5 py-2.5 rounded-xl border border-slate-600 shadow-lg hover:bg-slate-900 transition">
+                <i class="fa-brands fa-google-play text-2xl text-emerald-400"></i>
+                <div class="text-left leading-none"><div class="text-[9px] text-slate-300">GET IT ON</div><div class="text-lg font-bold">Google Play</div></div>
+              </a>
+            </div>
+            <div class="lg:col-span-4 bg-sky-50 dark:bg-slate-800/80 rounded-2xl p-4 border border-sky-200 dark:border-slate-700">
+              <h4 class="font-extrabold text-blue-900 dark:text-white mb-2.5">Key Features</h4>
+              <ul class="space-y-1.5 text-xs font-semibold">
+                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i>QR Scan</li>
+                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i>Wi-Fi Connect</li>
+                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i>NTC/Ncell Recharge</li>
+                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i>Offline Saved Numbers</li>
+                <li><i class="fa-solid fa-circle-check text-green-600 mr-2"></i>Multi-Language</li>
+              </ul>
+            </div>
+            <div class="lg:col-span-3 flex flex-col items-center text-center">
+              <div class="bg-blue-600 text-white text-xs font-bold px-4 py-1.5 rounded-full mb-2">Open on Play Store</div>
+              <a href="https://play.google.com/store/apps/details?id=com.sttya.contactnepl" target="_blank" rel="noopener" data-config-href="playStoreUrl" class="btn-pill-primary px-5 py-2.5 rounded-full text-white text-xs font-bold">Download Now <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sattya Bahadur Rokaya Social Profiles -->
+        <div class="surface-card rounded-[24px] p-5">
+          <div class="accent-header text-white px-4 py-2 rounded-xl font-extrabold flex items-center gap-2 mb-4 shadow">
+            <i class="fa-solid fa-share-nodes"></i> Follow Sattya Bahadur Rokaya
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-5">
+            <img src="sattya.jpg" onerror="this.onerror=null; this.src='https://placehold.co/160x160/0b5cff/ffffff?text=SBR';" alt="Sattya Bahadur Rokaya" class="w-24 h-24 rounded-full object-cover border-4 border-blue-200 shadow-lg shrink-0" />
+            <div class="text-center sm:text-left">
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Sattya Bahadur Rokaya</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Connect on Facebook and TikTok for app updates, tech tips, and reels.</p>
+              <div class="mt-3 flex flex-wrap justify-center sm:justify-start gap-2.5">
+                <a href="https://www.facebook.com/share/1E1Rx19UNC/" target="_blank" rel="noopener" data-config-href="facebookUrl" class="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow"><i class="fa-brands fa-facebook mr-1"></i> Visit Facebook Profile</a>
+                <a href="https://www.tiktok.com/@sattyabahadurrokaya?_r=1&_t=ZS-9Ccc2MXY54y" target="_blank" rel="noopener" data-config-href="tiktokUrl" class="px-5 py-2 rounded-full bg-slate-900 hover:bg-black text-white text-xs font-bold shadow"><i class="fa-brands fa-tiktok mr-1"></i> Visit TikTok Profile</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 4: OUR SERVICES PAGE                                         -->
+    <!-- ================================================================= -->
+    <div id="view-services" class="page-view">
+      <section class="hero-bg relative mt-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <span class="inline-flex items-center gap-2.5 px-6 py-2 rounded-full accent-header text-white text-2xl sm:text-3xl font-extrabold shadow-lg border-2 border-white">
+                <i class="fa-solid fa-wrench"></i> Our Services
+              </span>
+              <h2 class="mt-3 font-script text-4xl sm:text-5xl font-bold text-[#0a236b] dark:text-white leading-tight">
+                Smart Solutions for a <span class="text-red-600">Better Life</span>
+              </h2>
+              <p class="mt-3 text-xs sm:text-sm md:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                Digital and technical services to help individuals, communities and businesses across Dolpa and Nepal.
               </p>
             </div>
-
-            <!-- Feature Checklist -->
-            <ul class="space-y-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> QR Scan</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Wi-Fi Connect</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> NTC/Ncell Recharge</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Offline Donation</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Local Favorites</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-green-600"></i> Multi-Language</li>
-            </ul>
-          </div>
-
-          <!-- Realistic Google Play Badge Button -->
-          <div class="mt-5 flex justify-center">
-            <a href="https://play.google.com" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-3 bg-black hover:bg-slate-900 text-white px-5 py-2.5 rounded-xl border border-slate-600 shadow-lg transition transform hover:-translate-y-0.5">
-              <i class="fa-brands fa-google-play text-2xl text-emerald-400"></i>
-              <div class="text-left leading-none">
-                <div class="text-[9px] uppercase tracking-wider text-slate-300">GET IT ON</div>
-                <div class="text-lg font-bold tracking-tight mt-0.5">Google Play</div>
+            <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+              <div class="w-60 sm:w-72 aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
+                <img src="sattyahimal.jpg" onerror="this.onerror=null; this.src='https://placehold.co/640x800/0b2a82/ffffff?text=sattyahimal.jpg';" alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
               </div>
-            </a>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Right Card: Our Services (7 cols) -->
-      <div id="services" class="lg:col-span-7 relative pt-4 flex">
-        <!-- Floating Blue Header Pill -->
-        <div class="absolute top-0 left-5 z-10 bg-gradient-to-r from-blue-700 to-blue-500 text-white px-5 py-1.5 rounded-full text-sm font-extrabold shadow-md flex items-center gap-2 border-2 border-white">
-          <i class="fa-solid fa-star text-yellow-300"></i>
-          <span data-i18n="our_services">Our Services</span>
-        </div>
-
-        <div class="surface-card w-full rounded-[24px] p-4 sm:p-5 pt-8 flex flex-col justify-center">
-          <!-- Responsive 5-Card Grid: 2 on mobile, 3 on tablet, 5 on desktop -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
-
-            <!-- Service 1: Electrical Wiring -->
-            <div class="svc-card svc-yellow rounded-2xl p-3 flex flex-col items-center text-center justify-between">
-              <div class="w-11 h-11 rounded-full bg-amber-400 text-white flex items-center justify-center shadow mb-2">
-                <i class="fa-solid fa-bolt text-lg"></i>
-              </div>
-              <div>
-                <h3 class="text-xs font-extrabold text-slate-900 dark:text-amber-100 leading-tight">Electrical Wiring</h3>
-                <p class="text-[10px] font-semibold text-slate-700 dark:text-amber-200/80 mt-1">(House • School • Office)</p>
-              </div>
-              <button onclick="openServiceModal('Electrical Wiring', 'Safe and reliable house, school, and office electrical wiring, circuit protection, DB box setup, and troubleshooting across Dolpa and nearby areas.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
-                Learn More <i class="fa-solid fa-arrow-right"></i>
-              </button>
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-20 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="svc-card surface-card rounded-[24px] p-5 flex items-center gap-4 border-2 border-blue-200 dark:border-blue-700/60">
+            <div class="w-20 h-20 rounded-full accent-header text-white flex items-center justify-center shadow-lg shrink-0"><i class="fa-solid fa-mobile-screen-button text-3xl"></i></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-extrabold text-[#0a236b] dark:text-white leading-tight">App Development</h3>
+              <p class="text-xs font-bold accent-text mt-0.5">Flutter &amp; Android Apps</p>
+              <button onclick="openDetailModal('service_app')" class="mt-3 px-4 py-1.5 rounded-full accent-header text-white text-xs font-bold shadow">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></button>
             </div>
-
-            <!-- Service 2: Solar Wiring & Setup -->
-            <div class="svc-card svc-green rounded-2xl p-3 flex flex-col items-center text-center justify-between">
-              <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow mb-2">
-                <i class="fa-solid fa-solar-panel text-lg"></i>
-              </div>
-              <div>
-                <h3 class="text-xs font-extrabold text-slate-900 dark:text-emerald-100 leading-tight">Solar Wiring &amp; Setup</h3>
-                <p class="text-[10px] font-semibold text-slate-700 dark:text-emerald-200/80 mt-1">(Panel • Battery • Inverter)</p>
-              </div>
-              <button onclick="openServiceModal('Solar Wiring & Setup', 'Complete off-grid solar panel installation, battery bank sizing, charge controller setup, and inverter wiring built for high-altitude reliability.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
-                Learn More <i class="fa-solid fa-arrow-right"></i>
-              </button>
+          </div>
+          <div class="svc-card svc-green rounded-[24px] p-5 flex items-center gap-4">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-emerald-500 to-green-700 text-white flex items-center justify-center shadow-lg shrink-0"><i class="fa-solid fa-solar-panel text-3xl"></i></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-extrabold text-[#0a236b] dark:text-emerald-100 leading-tight">Electrical &amp; Solar Work</h3>
+              <p class="text-xs font-bold text-emerald-800 dark:text-emerald-300 mt-0.5">House, School &amp; Office</p>
+              <button onclick="openDetailModal('service_solar')" class="mt-3 px-4 py-1.5 rounded-full bg-green-600 text-white text-xs font-bold shadow">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></button>
             </div>
-
-            <!-- Service 3: Android / Flutter App Development -->
-            <div class="svc-card svc-purple rounded-2xl p-3 flex flex-col items-center text-center justify-between">
-              <div class="w-11 h-11 rounded-full bg-purple-600 text-white flex items-center justify-center shadow mb-2">
-                <i class="fa-solid fa-code text-base"></i>
-              </div>
-              <div>
-                <h3 class="text-xs font-extrabold text-slate-900 dark:text-purple-100 leading-tight">Android / Flutter App Dev</h3>
-                <p class="text-[10px] font-semibold text-slate-700 dark:text-purple-200/80 mt-1">(Custom Mobile Apps)</p>
-              </div>
-              <button onclick="openServiceModal('Android / Flutter App Development', 'Modern, fast, and offline-friendly Android & cross-platform Flutter applications with clean UI, multi-language support, and Play Store publishing.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
-                Learn More <i class="fa-solid fa-arrow-right"></i>
-              </button>
+          </div>
+          <div class="svc-card svc-purple rounded-[24px] p-5 flex items-center gap-4">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-violet-700 text-white flex items-center justify-center shadow-lg shrink-0"><i class="fa-solid fa-screwdriver-wrench text-3xl"></i></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-extrabold text-[#0a236b] dark:text-purple-100 leading-tight">Mobile Repair</h3>
+              <p class="text-xs font-bold text-purple-800 dark:text-purple-300 mt-0.5">Flashing, FRP, Display/Battery</p>
+              <button onclick="openDetailModal('service_mobile')" class="mt-3 px-4 py-1.5 rounded-full bg-purple-600 text-white text-xs font-bold shadow">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></button>
             </div>
-
-            <!-- Service 4: Mobile Repair (No power IC mention) -->
-            <div class="svc-card svc-cyan rounded-2xl p-3 flex flex-col items-center text-center justify-between">
-              <div class="w-11 h-11 rounded-full bg-sky-500 text-white flex items-center justify-center shadow mb-2">
-                <i class="fa-solid fa-screwdriver-wrench text-base"></i>
-              </div>
-              <div>
-                <h3 class="text-xs font-extrabold text-slate-900 dark:text-sky-100 leading-tight">Mobile Repair</h3>
-                <p class="text-[10px] font-semibold text-slate-700 dark:text-sky-200/80 mt-1">(Flashing, FRP, Display/Battery)</p>
-              </div>
-              <button onclick="openServiceModal('Mobile Repair', 'Trusted smartphone servicing including software flashing, FRP solutions, display replacement, and battery replacement for major Android brands.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
-                Learn More <i class="fa-solid fa-arrow-right"></i>
-              </button>
+          </div>
+          <div class="svc-card svc-orange rounded-[24px] p-5 flex items-center gap-4">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-orange-400 to-amber-600 text-white flex items-center justify-center shadow-lg shrink-0"><i class="fa-solid fa-clapperboard text-3xl"></i></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-extrabold text-[#0a236b] dark:text-amber-100 leading-tight">Content Creation</h3>
+              <p class="text-xs font-bold text-orange-800 dark:text-amber-300 mt-0.5">Facebook &amp; TikTok Reels</p>
+              <button onclick="openDetailModal('service_content')" class="mt-3 px-4 py-1.5 rounded-full bg-orange-500 text-white text-xs font-bold shadow">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></button>
             </div>
-
-            <!-- Service 5: Graphic Design -->
-            <div class="svc-card svc-pink rounded-2xl p-3 flex flex-col items-center text-center justify-between col-span-2 sm:col-span-1">
-              <div class="w-11 h-11 rounded-full bg-pink-500 text-white flex items-center justify-center shadow mb-2">
-                <i class="fa-solid fa-palette text-base"></i>
-              </div>
-              <div>
-                <h3 class="text-xs font-extrabold text-slate-900 dark:text-pink-100 leading-tight">Graphic Design</h3>
-                <p class="text-[10px] font-semibold text-slate-700 dark:text-pink-200/80 mt-1">(Certificates &amp; Invitations)</p>
-              </div>
-              <button onclick="openServiceModal('Graphic Design, Certificates & Event Invitations', 'Creative posters, logos, official certificates, event invitations, and social media visuals designed in both Nepali and English.')" class="mt-3 w-full py-1.5 px-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold transition shadow">
-                Learn More <i class="fa-solid fa-arrow-right"></i>
-              </button>
+          </div>
+          <div class="svc-card svc-teal rounded-[24px] p-5 flex items-center gap-4">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-teal-500 to-cyan-700 text-white flex items-center justify-center shadow-lg shrink-0"><i class="fa-solid fa-palette text-3xl"></i></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-extrabold text-[#0a236b] dark:text-teal-100 leading-tight">Graphic Design</h3>
+              <p class="text-xs font-bold text-teal-800 dark:text-teal-300 mt-0.5">Certificates &amp; Event Cards</p>
+              <button onclick="openDetailModal('service_graphic')" class="mt-3 px-4 py-1.5 rounded-full bg-teal-600 text-white text-xs font-bold shadow">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></button>
             </div>
-
+          </div>
+          <div class="svc-card svc-pink rounded-[24px] p-5 flex items-center gap-4">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 text-white flex items-center justify-center shadow-lg shrink-0"><i class="fa-solid fa-globe text-3xl"></i></div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-lg font-extrabold text-[#0a236b] dark:text-pink-100 leading-tight">Nepali &amp; English</h3>
+              <p class="text-xs font-bold text-pink-800 dark:text-pink-300 mt-0.5">Translation &amp; Support</p>
+              <button onclick="openDetailModal('service_translation')" class="mt-3 px-4 py-1.5 rounded-full bg-pink-600 text-white text-xs font-bold shadow">Learn More <i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
           </div>
         </div>
-      </div>
-
+      </section>
     </div>
-  </section>
 
-  <!-- ==================== 4. ABOUT ME, MY PROJECTS & QUICK LINKS ==================== -->
-  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-      <!-- Card 1: About Me (4 cols) -->
-      <div class="lg:col-span-4 surface-card rounded-[24px] p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm">
-              <i class="fa-solid fa-user"></i>
+    <!-- ================================================================= -->
+    <!-- VIEW 5: CONTACT PAGE                                              -->
+    <!-- ================================================================= -->
+    <div id="view-contact" class="page-view">
+      <section class="hero-bg relative mt-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full accent-header text-white text-xl sm:text-2xl font-extrabold shadow-lg border-2 border-white">
+              <i class="fa-solid fa-envelope"></i> Contact
             </span>
-            <h2 class="text-lg font-extrabold text-blue-900 dark:text-white" data-i18n="about_me">About Me</h2>
-          </div>
-
-          <div class="flex gap-3.5 items-start">
-            <div class="w-24 sm:w-28 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-blue-200 shadow shrink-0 bg-blue-100">
-              <img src="https://placehold.co/320x400/0b5cff/ffffff?text=About+Photo" alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
-            </div>
-            <p class="text-xs sm:text-[13px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
-              Hi! I am <strong class="text-slate-900 dark:text-white">Sattya Bahadur Rokaya</strong>, from Mudkechula Rural Municipality - 8, Okta, Dolpa. I am a Mobile App Developer, Electrical &amp; Solar Wiring Technician, Mobile Repair Specialist and Content Creator...
+            <h2 class="mt-3 font-script text-4xl font-bold text-[#0a236b] dark:text-white">Let's Connect <span class="text-red-600">Together...</span></h2>
+            <p class="mt-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 max-w-xl">
+              Have any query, suggestion, or need support? Reach out directly via phone, WhatsApp, email, Facebook or TikTok.
             </p>
           </div>
         </div>
+      </section>
 
-        <div class="mt-4 flex justify-end">
-          <button onclick="openInfoModal('About Sattya Bahadur Rokaya', 'Hello! I am Sattya Bahadur Rokaya from Mudkechula Rural Municipality - 8, Okta, Dolpa, Karnali Province, Nepal. I build useful Flutter & Android apps like Contact Nepal, deliver reliable electrical & solar wiring installations, provide trusted mobile repair services, and showcase Dolpa\'s culture and landscapes through Dolpa Diaries.')"
-                  class="px-5 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow transition">
-            Read More <i class="fa-solid fa-arrow-right ml-1"></i>
-          </button>
-        </div>
-      </div>
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 surface-card rounded-[24px] p-5 space-y-4">
+          <div class="accent-header text-white px-4 py-2 rounded-xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-user"></i> Contact Information</div>
 
-      <!-- Card 2: My Projects (5 cols) -->
-      <div class="lg:col-span-5 surface-card rounded-[24px] p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2.5 mb-3.5">
-            <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm">
-              <i class="fa-solid fa-code"></i>
-            </span>
-            <h2 class="text-lg font-extrabold text-blue-900 dark:text-white" data-i18n="my_projects">My Projects</h2>
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Phone</div>
+                <div class="text-sm font-extrabold" data-config-text="phone">9842350426</div>
+              </div>
+            </div>
+            <a href="tel:9842350426" data-config-href="phoneHref" class="px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0">Call Now</a>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- Project 1: Contact Nepal -->
-            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col items-center text-center justify-between">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-400 to-green-600 shadow flex items-center justify-center mb-2">
-                <svg class="w-8 h-9" viewBox="0 0 24 30" fill="none">
-                  <path d="M2 2L18 11H9L20 22H2V2Z" fill="#DC143C" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-                  <circle cx="7" cy="9" r="2" fill="#fff"/>
-                  <circle cx="7" cy="18" r="2.5" fill="#fff"/>
-                </svg>
-              </div>
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-green-600 text-white flex items-center justify-center"><i class="fa-brands fa-whatsapp text-xl"></i></div>
               <div>
-                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Contact Nepal</h3>
-                <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Connect • Recharge • Scan</p>
-                <div class="mt-1 flex items-center justify-center gap-0.5 text-amber-400 text-xs">
-                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
-                  <span class="text-slate-800 dark:text-slate-200 font-bold ml-1">4.8</span>
+                <div class="text-xs font-bold text-slate-500 dark:text-slate-400">WhatsApp Direct Chat</div>
+                <div class="text-sm font-extrabold" data-config-text="phone">9842350426</div>
+              </div>
+            </div>
+            <a href="https://wa.me/9779842350426" target="_blank" rel="noopener" data-config-href="whatsappUrl" class="px-4 py-1.5 rounded-full bg-green-600 hover:bg-green-700 text-white text-xs font-bold shrink-0">Chat Now</a>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Email Address</div>
+                <div class="text-sm font-extrabold truncate" data-config-text="email">sattyabahadurrokaya@gmail.com</div>
+              </div>
+            </div>
+            <a href="mailto:sattyabahadurrokaya@gmail.com" data-config-href="emailHref" class="px-4 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shrink-0">Email Me</a>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-slate-900 text-white flex items-center justify-center shrink-0"><i class="fa-brands fa-tiktok"></i></div>
+              <div>
+                <div class="text-xs font-bold text-slate-500 dark:text-slate-400">TikTok</div>
+                <div class="text-xs sm:text-sm font-extrabold">@sattyabahadurrokaya</div>
+              </div>
+            </div>
+            <a href="https://www.tiktok.com/@sattyabahadurrokaya?_r=1&_t=ZS-9Ccc2MXY54y" target="_blank" rel="noopener" data-config-href="tiktokUrl" class="px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold shrink-0">Follow</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 surface-card rounded-[24px] p-5">
+          <div class="accent-header text-white px-4 py-2 rounded-xl font-extrabold flex items-center gap-2 mb-4"><i class="fa-solid fa-paper-plane"></i> Send a Message</div>
+          <form onsubmit="handleContactSubmit(event)" class="space-y-3">
+            <input type="text" required placeholder="Your Name *" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="email" required placeholder="Your Email *" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <textarea rows="4" required placeholder="Your Message *" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            <button type="submit" class="w-full btn-pill-primary py-3 rounded-full text-white text-sm font-extrabold transition"><i class="fa-solid fa-paper-plane mr-2"></i>Send Message</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 6: PRIVACY POLICY PAGE                                       -->
+    <!-- ================================================================= -->
+    <div id="view-privacy" class="page-view">
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="surface-card rounded-[24px] p-6 sm:p-8 space-y-4">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full accent-header text-white text-sm font-extrabold"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-900 dark:text-white">Your Privacy, Our Priority</h2>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">We respect your privacy. This website uses local browser storage solely to save your preferred theme (Light/Dark/Auto), primary color, font size, language, and notification preferences.</p>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">You can clear cached data and local history anytime from the <strong>Setting</strong> tab.</p>
+          <button onclick="switchView('settings')" class="btn-pill-primary px-6 py-2.5 rounded-full text-white text-xs font-bold"><i class="fa-solid fa-sliders mr-1"></i> Open Settings</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 7: TERMS & CONDITIONS PAGE                                   -->
+    <!-- ================================================================= -->
+    <div id="view-terms" class="page-view">
+      <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="surface-card rounded-[24px] p-6 sm:p-8 space-y-4">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full accent-header text-white text-sm font-extrabold"><i class="fa-solid fa-file-lines"></i> Terms &amp; Conditions</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-blue-900 dark:text-white">Terms of Use</h2>
+          <div class="space-y-3 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            <p><strong>1. Acceptance:</strong> By using this website or downloading Contact Nepal, you agree to these terms.</p>
+            <p><strong>2. Services:</strong> Electrical wiring, solar setup, Flutter app development, mobile repair, and graphic design are provided subject to mutual agreement.</p>
+            <p><strong>3. Contact:</strong> For any inquiries, contact <strong>9842350426</strong> or <strong>sattyabahadurrokaya@gmail.com</strong>.</p>
+          </div>
+          <button onclick="switchView('home')" class="btn-pill-primary px-6 py-2.5 rounded-full text-white text-xs font-bold"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Home</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- VIEW 8: SETTINGS PAGE (पठाएको फोटो अनुसार १००% काम गर्ने)           -->
+    <!-- ================================================================= -->
+    <div id="view-settings" class="page-view">
+      <!-- Settings Hero Banner -->
+      <section class="hero-bg relative mt-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <span class="inline-flex items-center gap-2.5 px-6 py-2 rounded-full accent-header text-white text-2xl sm:text-3xl font-extrabold shadow-lg border-2 border-white">
+                <i class="fa-solid fa-gear fa-spin-hover"></i> <span data-i18n="settings_title">Settings</span>
+              </span>
+              <h2 class="mt-3 font-script text-4xl sm:text-5xl font-bold text-[#0a236b] dark:text-white leading-tight">
+                Customize Your Experience...
+              </h2>
+              <p class="mt-2 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 max-w-xl mx-auto lg:mx-0">
+                Manage your profile, appearance, multi-theme colors, language, notifications, and data settings.
+              </p>
+            </div>
+            <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+              <div class="float-hand absolute top-0 right-2 sm:right-6 z-20 text-3xl font-bold text-[#0b2a82] dark:text-sky-300 text-center">
+                Smart<br/>Settings...<br/>Smart You...
+              </div>
+              <div class="w-48 sm:w-56 aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
+                <img src="sattyahimal.jpg" onerror="this.onerror=null; this.src='https://placehold.co/480x600/0b2a82/ffffff?text=sattyahimal.jpg';" alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings 6-Card Grid (Exact Match to Reference Photo) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- 1. Personal Settings -->
+          <div class="surface-card rounded-[24px] overflow-hidden flex flex-col">
+            <div class="accent-header text-white px-5 py-3 font-extrabold flex items-center gap-2.5 text-base">
+              <i class="fa-solid fa-user"></i> Personal Settings
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-full overflow-hidden border-4 border-blue-200 shadow shrink-0 bg-blue-100">
+                  <img src="sattya.jpg" onerror="this.onerror=null; this.src='https://placehold.co/160x160/0b5cff/ffffff?text=SBR';" alt="Profile" class="w-full h-full object-cover" />
                 </div>
-                <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">100K+ Downloads</p>
+                <div>
+                  <div class="font-extrabold text-base text-slate-900 dark:text-white leading-tight" data-profile="name">Sattya Bahadur Rokaya</div>
+                  <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">सत्य बहादुर रोकाया</div>
+                  <button onclick="openEditProfileModal()" class="mt-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-pen"></i> Edit Profile
+                  </button>
+                </div>
               </div>
-              <a href="https://play.google.com" target="_blank" rel="noopener" class="mt-3 w-full py-2 rounded-full bg-green-600 hover:bg-green-700 text-white text-[11px] font-bold shadow transition">
-                View on Play Store <i class="fa-solid fa-arrow-right ml-0.5"></i>
-              </a>
+              <div class="space-y-2.5 text-xs pt-2 border-t border-slate-200 dark:border-slate-700">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-envelope w-5 text-center accent-text text-sm"></i>
+                  <div><div class="font-bold text-slate-500 dark:text-slate-400">Email</div><div class="font-semibold" data-profile="email">sattyabahadurrokaya@gmail.com</div></div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-phone w-5 text-center accent-text text-sm"></i>
+                  <div><div class="font-bold text-slate-500 dark:text-slate-400">Phone / WhatsApp</div><div class="font-semibold" data-profile="phone">9842350426</div></div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-location-dot w-5 text-center text-red-500 text-sm"></i>
+                  <div><div class="font-bold text-slate-500 dark:text-slate-400">Location</div><div class="font-semibold" data-profile="location">Mudkechula Rural Municipality - 8, Okta, Dolpa, Nepal</div></div>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <!-- Project 2: Dolpa Diaries -->
-            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col items-center text-center justify-between">
-              <div class="w-full h-20 rounded-xl overflow-hidden mb-2 border border-sky-200">
-                <img src="https://placehold.co/480x240/1d4ed8/ffffff?text=Dolpa+Diaries+Mountains" alt="Dolpa Diaries" class="w-full h-full object-cover" />
-              </div>
+          <!-- 2. Appearance (Multi-Theme, Light/Dark/Auto, Font Size, Language) -->
+          <div class="surface-card rounded-[24px] overflow-hidden flex flex-col">
+            <div class="accent-header text-white px-5 py-3 font-extrabold flex items-center gap-2.5 text-base">
+              <i class="fa-solid fa-palette"></i> Appearance
+            </div>
+            <div class="p-5 flex-1 space-y-4">
               <div>
-                <h3 class="text-sm font-extrabold text-blue-900 dark:text-sky-300 leading-tight">डोल्पा डायरीज<br/>Dolpa Diaries</h3>
-                <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">High-altitude Mountain &amp; Trek Reels</p>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">Theme Mode</div>
+                <div class="grid grid-cols-3 gap-2">
+                  <button onclick="setTheme('light')" data-theme-btn="light" class="theme-btn py-2 px-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-sun text-amber-500"></i> Light
+                  </button>
+                  <button onclick="setTheme('dark')" data-theme-btn="dark" class="theme-btn py-2 px-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-moon text-indigo-500"></i> Dark
+                  </button>
+                  <button onclick="setTheme('auto')" data-theme-btn="auto" class="theme-btn py-2 px-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-desktop"></i> Auto
+                  </button>
+                </div>
               </div>
-              <a href="https://facebook.com" target="_blank" rel="noopener" class="mt-3 w-full py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold shadow transition">
-                Follow on Facebook <i class="fa-solid fa-arrow-right ml-0.5"></i>
-              </a>
+
+              <div>
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">Primary Color</div>
+                <div class="flex items-center gap-2.5">
+                  <button onclick="setAccent('blue')" data-accent-btn="blue" class="color-swatch active w-7 h-7 rounded-full bg-[#0b5cff] transition"></button>
+                  <button onclick="setAccent('green')" data-accent-btn="green" class="color-swatch w-7 h-7 rounded-full bg-[#16a34a] transition"></button>
+                  <button onclick="setAccent('orange')" data-accent-btn="orange" class="color-swatch w-7 h-7 rounded-full bg-[#f97316] transition"></button>
+                  <button onclick="setAccent('purple')" data-accent-btn="purple" class="color-swatch w-7 h-7 rounded-full bg-[#9333ea] transition"></button>
+                  <button onclick="setAccent('red')" data-accent-btn="red" class="color-swatch w-7 h-7 rounded-full bg-[#ef4444] transition"></button>
+                  <button onclick="setAccent('teal')" data-accent-btn="teal" class="color-swatch w-7 h-7 rounded-full bg-[#0d9488] transition"></button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300">Font Size</div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="setFontSize('small')" data-font-btn="small" class="font-btn px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold">A-</button>
+                  <button onclick="setFontSize('normal')" data-font-btn="normal" class="font-btn px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold">Normal</button>
+                  <button onclick="setFontSize('large')" data-font-btn="large" class="font-btn px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-bold">A+</button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div class="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-globe accent-text"></i> Language
+                </div>
+                <select id="settingsLangSelect" onchange="changeLanguage(this.value)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-bold focus:outline-none cursor-pointer">
+                  <option value="ne">🇳🇵 नेपाली</option>
+                  <option value="en" selected>🇬🇧 English</option>
+                  <option value="hi">🇮🇳 हिन्दी</option>
+                </select>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Card 3: Quick Links (3 cols) -->
-      <div class="lg:col-span-3 quick-links-card rounded-[24px] p-5 text-white flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2 mb-4">
-            <i class="fa-solid fa-link text-sky-300 text-lg"></i>
-            <h2 class="text-lg font-extrabold" data-i18n="quick_links">Quick Links</h2>
+          <!-- 3. App Settings -->
+          <div class="surface-card rounded-[24px] overflow-hidden flex flex-col">
+            <div class="accent-header text-white px-5 py-3 font-extrabold flex items-center gap-2.5 text-base">
+              <i class="fa-solid fa-grip"></i> App Settings
+            </div>
+            <div class="p-5 flex-1 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-rotate accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Check for Updates</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Get the latest version</div>
+                  </div>
+                </div>
+                <button onclick="checkUpdates()" id="checkUpdateBtn" class="px-3.5 py-1.5 rounded-full accent-header text-white text-xs font-bold shadow transition">Check Now</button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-shield-check accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Auto Update</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Update apps automatically</div>
+                  </div>
+                </div>
+                <div>
+                  <input type="checkbox" id="toggleAutoUpdate" onchange="saveSettingToggle('autoUpdate', this.checked)" class="toggle-checkbox hidden" checked />
+                  <label for="toggleAutoUpdate" class="toggle-label w-12 h-6 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 flex items-center cursor-pointer transition">
+                    <span class="toggle-dot w-5 h-5 bg-white rounded-full shadow transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-download accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Download Notifications</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Get notified on downloads</div>
+                  </div>
+                </div>
+                <div>
+                  <input type="checkbox" id="toggleDownloadNotif" onchange="saveSettingToggle('downloadNotif', this.checked)" class="toggle-checkbox hidden" checked />
+                  <label for="toggleDownloadNotif" class="toggle-label w-12 h-6 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 flex items-center cursor-pointer transition">
+                    <span class="toggle-dot w-5 h-5 bg-white rounded-full shadow transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-signal accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Data Saver Mode</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Use less mobile data</div>
+                  </div>
+                </div>
+                <div>
+                  <input type="checkbox" id="toggleDataSaver" onchange="saveSettingToggle('dataSaver', this.checked)" class="toggle-checkbox hidden" />
+                  <label for="toggleDataSaver" class="toggle-label w-12 h-6 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 flex items-center cursor-pointer transition">
+                    <span class="toggle-dot w-5 h-5 bg-white rounded-full shadow transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="space-y-2.5">
-            <a href="https://youtube.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
-              <i class="fa-brands fa-youtube text-red-500 text-xl bg-white rounded-md px-1 py-0.5"></i> YouTube
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
-              <i class="fa-brands fa-facebook text-blue-500 text-xl bg-white rounded-md px-1 py-0.5"></i> Facebook
-            </a>
-            <a href="https://github.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
-              <i class="fa-brands fa-github text-slate-900 text-xl bg-white rounded-md px-1 py-0.5"></i> GitHub
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
-              <i class="fa-brands fa-linkedin text-sky-600 text-xl bg-white rounded-md px-1 py-0.5"></i> LinkedIn
-            </a>
+          <!-- 4. Notifications -->
+          <div class="surface-card rounded-[24px] overflow-hidden flex flex-col">
+            <div class="accent-header text-white px-5 py-3 font-extrabold flex items-center gap-2.5 text-base">
+              <i class="fa-solid fa-bell text-amber-300"></i> Notifications
+            </div>
+            <div class="p-5 flex-1 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-bell accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">App Notifications</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Get notified about app updates</div>
+                  </div>
+                </div>
+                <div>
+                  <input type="checkbox" id="toggleAppNotif" onchange="saveSettingToggle('appNotif', this.checked)" class="toggle-checkbox hidden" checked />
+                  <label for="toggleAppNotif" class="toggle-label w-12 h-6 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 flex items-center cursor-pointer transition">
+                    <span class="toggle-dot w-5 h-5 bg-white rounded-full shadow transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-bullhorn accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">News &amp; Updates</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Receive latest news</div>
+                  </div>
+                </div>
+                <div>
+                  <input type="checkbox" id="toggleNewsNotif" onchange="saveSettingToggle('newsNotif', this.checked)" class="toggle-checkbox hidden" checked />
+                  <label for="toggleNewsNotif" class="toggle-label w-12 h-6 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 flex items-center cursor-pointer transition">
+                    <span class="toggle-dot w-5 h-5 bg-white rounded-full shadow transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-tag accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Promotions</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Get offers and discounts</div>
+                  </div>
+                </div>
+                <div>
+                  <input type="checkbox" id="togglePromoNotif" onchange="saveSettingToggle('promoNotif', this.checked)" class="toggle-checkbox hidden" />
+                  <label for="togglePromoNotif" class="toggle-label w-12 h-6 bg-slate-300 dark:bg-slate-700 rounded-full p-0.5 flex items-center cursor-pointer transition">
+                    <span class="toggle-dot w-5 h-5 bg-white rounded-full shadow transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="mt-4 text-center font-script text-2xl text-amber-300 tracking-wide">
-          Stay Connected with Me
-        </div>
-      </div>
+          <!-- 5. Data & Privacy -->
+          <div class="surface-card rounded-[24px] overflow-hidden flex flex-col">
+            <div class="accent-header text-white px-5 py-3 font-extrabold flex items-center gap-2.5 text-base">
+              <i class="fa-solid fa-shield-halved"></i> Data &amp; Privacy
+            </div>
+            <div class="p-5 flex-1 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-trash-can accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Clear Cache</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Free up storage space</div>
+                  </div>
+                </div>
+                <button onclick="clearAppCache()" class="px-4 py-1.5 rounded-full accent-header text-white text-xs font-bold shadow transition">Clear</button>
+              </div>
 
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-clock-rotate-left accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Clear History</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Remove browsing history</div>
+                  </div>
+                </div>
+                <button onclick="clearAppHistory()" class="px-4 py-1.5 rounded-full accent-header text-white text-xs font-bold shadow transition">Clear</button>
+              </div>
+
+              <button onclick="switchView('privacy')" class="w-full flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 hover:opacity-80 transition text-left">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-file-shield accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Privacy Policy</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Read our privacy policy</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6. About & Support -->
+          <div class="surface-card rounded-[24px] overflow-hidden flex flex-col">
+            <div class="accent-header text-white px-5 py-3 font-extrabold flex items-center gap-2.5 text-base">
+              <i class="fa-solid fa-circle-info"></i> About &amp; Support
+            </div>
+            <div class="p-5 flex-1 space-y-4">
+              <button onclick="switchView('apps')" class="w-full flex items-center justify-between gap-2 hover:opacity-80 transition text-left">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-brands fa-google-play accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">About Contact Nepal</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">App info &amp; details</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+              </button>
+
+              <button onclick="switchView('terms')" class="w-full flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 hover:opacity-80 transition text-left">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-file-lines accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Terms &amp; Conditions</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Read terms &amp; conditions</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+              </button>
+
+              <button onclick="switchView('contact')" class="w-full flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700 hover:opacity-80 transition text-left">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-question accent-text text-lg w-5 text-center"></i>
+                  <div>
+                    <div class="text-xs font-extrabold">Help &amp; Support</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Get help and contact us</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-slate-400"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
     </div>
-  </section>
 
-  <!-- ==================== 5. THANK YOU BANNER ==================== -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
-    <div class="thank-you-banner rounded-[24px] p-6 sm:p-8 border border-white/80 dark:border-blue-500/30 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-      <!-- Subtle Mountain Silhouette -->
-      <svg class="absolute bottom-0 left-0 w-full h-24 opacity-25 pointer-events-none" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path fill="#0b2a82" d="M0,100L150,45L320,90L480,30L660,85L860,35L1040,80L1200,50L1200,120L0,120Z"/>
-      </svg>
+  </main>
 
-      <div class="relative z-10 flex flex-col items-center md:items-start mx-auto md:mx-0">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-heart text-red-500 text-3xl animate-pulse"></i>
-          <h2 class="font-script text-4xl sm:text-5xl font-bold text-[#0a236b] dark:text-white" data-i18n="thank_you">Thank You!</h2>
-        </div>
-        <p class="mt-1 text-xs sm:text-sm font-bold text-[#0c234d] dark:text-blue-100 max-w-xl">
-          For visiting my website. Together we can build a smarter and more connected Dolpa 🇳🇵
-        </p>
-      </div>
-
-      <a href="#apps" class="relative z-10 btn-pill-blue px-6 py-2.5 rounded-full text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shrink-0 transition">
-        <i class="fa-solid fa-rocket"></i> Explore My Work <i class="fa-solid fa-arrow-right"></i>
-      </a>
-    </div>
-  </section>
-
-  <!-- ==================== 6. FOOTER ==================== -->
-  <footer class="mt-6 sm:mt-8 bg-[#071a38] text-white border-t border-blue-900/60">
+  <!-- ==================== GLOBAL FOOTER ==================== -->
+  <footer class="mt-8 bg-[#071a38] text-white border-t border-blue-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
-
-      <!-- Left: Copyright & Address -->
       <div class="text-xs leading-relaxed">
-        <div class="font-bold text-slate-100">© 2025 Sattya Bahadur Rokaya. All Rights Reserved.</div>
+        <div class="font-bold text-slate-100">© 2026 Sattya Bahadur Rokaya. All Rights Reserved.</div>
         <div class="text-slate-300 mt-0.5">Mudkechula Rural Municipality - 8, Okta, Dolpa, Nepal</div>
       </div>
 
-      <!-- Center: Circular Social Icons -->
       <div class="flex items-center gap-3">
-        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="w-10 h-10 rounded-full bg-red-600 hover:bg-red-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-github"></i></a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-sky-600 hover:bg-sky-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.facebook.com/share/1E1Rx19UNC/" target="_blank" rel="noopener" data-config-href="facebookUrl" aria-label="Facebook" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.tiktok.com/@sattyabahadurrokaya?_r=1&_t=ZS-9Ccc2MXY54y" target="_blank" rel="noopener" data-config-href="tiktokUrl" aria-label="TikTok" class="w-10 h-10 rounded-full bg-slate-900 hover:bg-black border border-slate-600 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="https://wa.me/9779842350426" target="_blank" rel="noopener" data-config-href="whatsappUrl" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-green-600 hover:bg-green-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" data-config-href="youtubeUrl" aria-label="YouTube" class="w-10 h-10 rounded-full bg-red-600 hover:bg-red-500 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://github.com" target="_blank" rel="noopener" data-config-href="githubUrl" aria-label="GitHub" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 flex items-center justify-center shadow transition transform hover:-translate-y-0.5"><i class="fa-brands fa-github"></i></a>
       </div>
 
-      <!-- Right: GitHub Pages Badge + Scroll Top -->
       <div class="flex items-center gap-3">
         <div class="text-xs text-slate-300 flex items-center gap-1.5">
           <span>Powered by</span>
@@ -676,150 +1319,306 @@
           <strong class="text-white">GitHub Pages</strong>
         </div>
         <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top"
-                class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-lg transition transform hover:-translate-y-1">
+                class="w-10 h-10 rounded-full accent-header text-white flex items-center justify-center shadow-lg transition transform hover:-translate-y-1">
           <i class="fa-solid fa-arrow-up"></i>
         </button>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODALS (CONTACT & INFO) ==================== -->
-  <!-- Contact Modal -->
-  <div id="contactModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
-      <button onclick="closeModal('contactModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 class="text-xl font-extrabold text-blue-900 dark:text-white mb-1">Contact Me</h3>
-      <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Mudkechula-8, Okta, Dolpa, Nepal</p>
-
-      <form onsubmit="handleContactSubmit(event)" class="space-y-3">
-        <input type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        <input type="email" required placeholder="Your Email or Phone" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        <textarea rows="3" required placeholder="How can I help you?" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-        <button type="submit" class="w-full py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition">Send Message</button>
-      </form>
-      <div id="contactSuccess" class="hidden mt-3 p-3 rounded-xl bg-green-100 text-green-800 text-xs font-bold text-center">
-        Thank you! Your message has been received.
+  <!-- ==================== DETAIL MODAL ==================== -->
+  <div id="detailModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4" onclick="handleBackdropClick(event)">
+    <div class="modal-panel bg-white dark:bg-slate-900 rounded-[28px] max-w-lg w-full overflow-hidden shadow-2xl border border-white/60 dark:border-slate-700 relative">
+      <div id="modalHeader" class="accent-header p-6 text-white relative">
+        <button onclick="closeDetailModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/40 flex items-center justify-center shadow-lg shrink-0">
+            <i id="modalIcon" class="fa-solid fa-code text-3xl text-white"></i>
+          </div>
+          <div>
+            <span id="modalBadge" class="inline-block text-[10px] font-bold uppercase tracking-wider bg-white/25 px-2.5 py-0.5 rounded-full mb-1">Service Detail</span>
+            <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold leading-tight">Title</h3>
+            <p id="modalSubtitle" class="text-xs sm:text-sm font-medium text-white/90">Subtitle</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
+        <p id="modalDesc" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">मुख्य विशेषताहरू</h4>
+          <ul id="modalHighlights" class="space-y-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100"></ul>
+        </div>
+        <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        <div class="pt-3 flex gap-2.5">
+          <button onclick="closeDetailModal(); switchView('contact');" class="flex-1 btn-pill-primary py-2.5 rounded-full text-white text-xs sm:text-sm font-extrabold">Contact Me</button>
+          <button onclick="closeDetailModal()" class="px-6 py-2.5 rounded-full bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-bold">Close</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- General Info / Service Modal -->
-  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
-      <button onclick="closeModal('infoModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-red-100 hover:text-red-600 transition">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 id="infoModalTitle" class="text-xl font-extrabold text-blue-900 dark:text-white mb-2">Details</h3>
-      <p id="infoModalBody" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
-      <button onclick="closeModal('infoModal')" class="mt-5 w-full py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow transition">Close</button>
+  <!-- ==================== EDIT PROFILE MODAL ==================== -->
+  <div id="editProfileModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target.id==='editProfileModal') closeEditProfileModal()">
+    <div class="modal-panel bg-white dark:bg-slate-900 rounded-[28px] max-w-md w-full overflow-hidden shadow-2xl border border-white/60 dark:border-slate-700">
+      <div class="accent-header p-5 text-white flex items-center justify-between">
+        <h3 class="text-lg font-extrabold"><i class="fa-solid fa-user-pen mr-2"></i> Edit Profile</h3>
+        <button onclick="closeEditProfileModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveProfile(event)" class="p-5 space-y-3 text-xs">
+        <div>
+          <label class="font-bold block mb-1">Full Name</label>
+          <input id="editName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Email</label>
+          <input id="editEmail" type="email" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Phone / WhatsApp</label>
+          <input id="editPhone" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="font-bold block mb-1">Location</label>
+          <input id="editLocation" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="submit" class="flex-1 btn-pill-primary py-2.5 rounded-full text-white font-bold">Save Changes</button>
+          <button type="button" onclick="closeEditProfileModal()" class="px-5 py-2.5 rounded-full bg-slate-200 dark:bg-slate-800 font-bold">Cancel</button>
+        </div>
+      </form>
     </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-green-600 text-white px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold flex items-center gap-2">
+    <i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Saved!</span>
   </div>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // Mobile Menu Toggle
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    function toggleMobileMenu() {
-      mobileMenu.classList.toggle('hidden');
-    }
-    menuBtn.addEventListener('click', toggleMobileMenu);
-
-    // Theme Switcher (Light / Dark / Auto)
-    function setTheme(mode) {
-      if (mode === 'dark') {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-      } else if (mode === 'light') {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-      } else {
-        localStorage.removeItem('theme');
-        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      }
-    }
-    // Load saved theme
-    (function initTheme() {
-      const saved = localStorage.getItem('theme');
-      if (saved) setTheme(saved);
-      else setTheme('light');
-    })();
-
-    // Multi-Language Translations (English, Nepali, Hindi)
-    const i18n = {
-      en: {
-        nav_home: 'Home', nav_about: 'About', nav_apps: 'Apps', nav_services: 'Services',
-        nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms',
-        hero_app_btn: 'My Released App', hero_contact_btn: 'Contact Me',
-        released_app: 'My Released App', our_services: 'Our Services',
-        about_me: 'About Me', my_projects: 'My Projects', quick_links: 'Quick Links',
-        thank_you: 'Thank You!'
-      },
-      ne: {
-        nav_home: 'होम', nav_about: 'परिचय', nav_apps: 'एप्स', nav_services: 'सेवाहरू',
-        nav_contact: 'सम्पर्क', nav_privacy: 'गोपनीयता', nav_terms: 'नियमहरू',
-        hero_app_btn: 'मेरो प्रकाशित एप', hero_contact_btn: 'सम्पर्क गर्नुहोस्',
-        released_app: 'मेरो प्रकाशित एप', our_services: 'हाम्रा सेवाहरू',
-        about_me: 'मेरो बारेमा', my_projects: 'मेरा प्रोजेक्टहरू', quick_links: 'द्रुत लिङ्कहरू',
-        thank_you: 'धन्यवाद!'
-      },
-      hi: {
-        nav_home: 'होम', nav_about: 'परिचय', nav_apps: 'ऐप्स', nav_services: 'सेवाएँ',
-        nav_contact: 'संपर्क', nav_privacy: 'गोपनीयता', nav_terms: 'शर्तें',
-        hero_app_btn: 'मेरा प्रकाशित ऐप', hero_contact_btn: 'संपर्क करें',
-        released_app: 'मेरा प्रकाशित ऐप', our_services: 'हमारी सेवाएँ',
-        about_me: 'मेरे बारे में', my_projects: 'मेरे प्रोजेक्ट्स', quick_links: 'त्वरित लिंक',
-        thank_you: 'धन्यवाद!'
-      }
+    const CONFIG = {
+      name: 'Sattya Bahadur Rokaya',
+      phone: '9842350426',
+      email: 'sattyabahadurrokaya@gmail.com',
+      location: 'Mudkechula Rural Municipality - 8, Okta, Dolpa, Nepal',
+      whatsappUrl: 'https://wa.me/9779842350426',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.sttya.contactnepl',
+      facebookUrl: 'https://www.facebook.com/share/1E1Rx19UNC/',
+      tiktokUrl: 'https://www.tiktok.com/@sattyabahadurrokaya?_r=1&_t=ZS-9Ccc2MXY54y',
+      youtubeUrl: 'https://youtube.com',
+      githubUrl: 'https://github.com'
     };
 
+    function applyConfig() {
+      document.querySelectorAll('[data-config-text]').forEach(el => {
+        const key = el.getAttribute('data-config-text');
+        if (CONFIG[key]) el.textContent = CONFIG[key];
+      });
+      document.querySelectorAll('[data-config-href]').forEach(el => {
+        const key = el.getAttribute('data-config-href');
+        if (key === 'phoneHref') el.href = 'tel:' + CONFIG.phone.replace(/\s+/g, '');
+        else if (key === 'emailHref') el.href = 'mailto:' + CONFIG.email;
+        else if (CONFIG[key]) el.href = CONFIG[key];
+      });
+    }
+    applyConfig();
+
+    const DETAILS_DATA = {
+      service_app: { badge: 'Service • Mobile Apps', title: 'App Development', subtitle: 'Flutter & Android Apps', icon: 'fa-solid fa-mobile-screen-button', gradient: 'from-blue-600 to-sky-400', desc: 'Flutter र Dart प्रयोग गरेर आधुनिक, छिटो र बहुभाषिक Android एपहरू विकास गरिन्छ।', highlights: ['Material Design 3 UI', 'Offline caching', 'Nepali & English support', 'Play Store publishing'], tags: ['Flutter', 'Dart', 'Android', 'Firebase'] },
+      service_electrical: { badge: 'Service • Electrical', title: 'Electrical Wiring', subtitle: 'House, School & Office', icon: 'fa-solid fa-bolt', gradient: 'from-amber-500 to-yellow-400', desc: 'घर, विद्यालय र कार्यालयका लागि सुरक्षित विद्युत् वायरिङ सेवा।', highlights: ['Complete wiring', 'DB Box & MCB setup', 'Earthing & maintenance'], tags: ['Safety First', 'DB Box', 'Earthing'] },
+      service_solar: { badge: 'Service • Solar', title: 'Electrical & Solar Work', subtitle: 'Panel • Battery • Inverter', icon: 'fa-solid fa-solar-panel', gradient: 'from-emerald-600 to-teal-400', desc: 'सोलार प्यानल, ब्याट्री र इन्भर्टर सेटअप सेवा।', highlights: ['Off-grid solar setup', 'Battery bank wiring', 'Inverter installation'], tags: ['Solar', 'Battery', 'Inverter'] },
+      service_mobile: { badge: 'Service • Mobile Tech', title: 'Mobile Repair', subtitle: 'Flashing, FRP, Display/Battery', icon: 'fa-solid fa-screwdriver-wrench', gradient: 'from-purple-600 to-fuchsia-400', desc: 'मोबाइल फ्ल्यासिङ, FRP अनलक, डिस्प्ले र ब्याट्री रिप्लेसमेन्ट।', highlights: ['Firmware flashing', 'FRP solutions', 'Display & battery replacement'], tags: ['Flashing', 'FRP', 'Display'] },
+      service_content: { badge: 'Service • Media', title: 'Content Creation', subtitle: 'Facebook & TikTok Reels', icon: 'fa-solid fa-clapperboard', gradient: 'from-orange-500 to-amber-400', desc: 'आकर्षक Reels, Shorts र भिडियो एडिटिङ सेवा।', highlights: ['Facebook & TikTok reels', 'Smooth editing & color grading'], tags: ['Reels', 'DaVinci Resolve', 'TikTok'] },
+      service_graphic: { badge: 'Service • Design', title: 'Graphic Design', subtitle: 'Certificates & Event Cards', icon: 'fa-solid fa-palette', gradient: 'from-teal-600 to-cyan-400', desc: 'प्रमाणपत्र, निमन्त्रणा कार्ड, पोस्टर र थम्बनेल डिजाइन।', highlights: ['Certificates', 'Event cards', 'YouTube thumbnails'], tags: ['Canva', 'Posters', 'Logos'] },
+      service_translation: { badge: 'Service • Language', title: 'Nepali & English', subtitle: 'Translation & Support', icon: 'fa-solid fa-globe', gradient: 'from-pink-600 to-rose-400', desc: 'नेपाली र अङ्ग्रेजी अनुवाद तथा एप लोकलाइजेसन सेवा।', highlights: ['Document translation', 'Unicode typing', 'i18n JSON support'], tags: ['नेपाली', 'English', 'i18n'] },
+      skill_flutter: { badge: 'Skill', title: 'Flutter', subtitle: 'UI Framework', icon: 'fa-solid fa-layer-group', gradient: 'from-sky-500 to-blue-600', desc: 'Cross-platform Android app UI development.', highlights: ['Responsive widgets', 'Dark/Light themes'], tags: ['Flutter'] },
+      skill_dart: { badge: 'Skill', title: 'Dart', subtitle: 'Programming Language', icon: 'fa-solid fa-diamond', gradient: 'from-blue-600 to-indigo-600', desc: 'Clean, null-safe application logic.', highlights: ['Async/Await', 'JSON parsing'], tags: ['Dart'] },
+      skill_android: { badge: 'Skill', title: 'Android Dev', subtitle: 'Build & Publish', icon: 'fa-brands fa-android', gradient: 'from-green-600 to-emerald-500', desc: 'APK/AAB builds and Play Console publishing.', highlights: ['Signed releases', 'Optimization'], tags: ['Android'] },
+      skill_electrical: { badge: 'Skill', title: 'Electrical Wiring', subtitle: 'Technical', icon: 'fa-solid fa-bolt', gradient: 'from-amber-500 to-orange-500', desc: 'Residential & commercial wiring.', highlights: ['DB box', 'Safety earthing'], tags: ['Electrical'] },
+      skill_solar: { badge: 'Skill', title: 'Solar & Inverter', subtitle: 'Renewable Energy', icon: 'fa-solid fa-solar-panel', gradient: 'from-emerald-600 to-teal-500', desc: 'Off-grid solar installation.', highlights: ['Battery bank', 'Inverter setup'], tags: ['Solar'] },
+      skill_mobile: { badge: 'Skill', title: 'Mobile Repair', subtitle: 'Hardware/Software', icon: 'fa-solid fa-mobile-screen-button', gradient: 'from-cyan-600 to-sky-500', desc: 'Flashing, FRP, display & battery repairs.', highlights: ['Software flashing', 'Screen replacement'], tags: ['Repair'] },
+      skill_uiux: { badge: 'Skill', title: 'UI/UX Design', subtitle: 'Design', icon: 'fa-solid fa-palette', gradient: 'from-purple-600 to-pink-500', desc: 'Clean and user-friendly layouts.', highlights: ['Mobile-first', 'Accessible colors'], tags: ['UI/UX'] },
+      skill_video: { badge: 'Skill', title: 'Video Editing', subtitle: 'Media', icon: 'fa-solid fa-clapperboard', gradient: 'from-indigo-600 to-blue-500', desc: 'DaVinci Resolve & CapCut editing.', highlights: ['Color grading', 'Reels editing'], tags: ['Video'] },
+      skill_graphic: { badge: 'Skill', title: 'Graphic Design', subtitle: 'Visuals', icon: 'fa-solid fa-pen-nib', gradient: 'from-pink-600 to-rose-500', desc: 'Certificates, invitations & banners.', highlights: ['Print-ready', 'Social graphics'], tags: ['Design'] },
+      skill_lang: { badge: 'Skill', title: 'Nepali & English', subtitle: 'Bilingual', icon: 'fa-solid fa-globe', gradient: 'from-blue-600 to-cyan-500', desc: 'Dual-language apps & translation.', highlights: ['Translation', 'Localization'], tags: ['नेपाली', 'English'] }
+    };
+
+    // Multi-view SPA
+    function switchView(viewName) {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+    document.getElementById('menuBtn').addEventListener('click', toggleMobileMenu);
+
+    // Theme Mode (Light / Dark / Auto)
+    function setTheme(mode) {
+      localStorage.setItem('theme', mode);
+      if (mode === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else if (mode === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+      }
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const active = btn.getAttribute('data-theme-btn') === mode;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-blue-500', active);
+        btn.classList.toggle('bg-blue-50', active);
+      });
+    }
+
+    // Primary Color Accent (Multi-Theme)
+    function setAccent(color) {
+      document.body.setAttribute('data-accent', color);
+      localStorage.setItem('accent', color);
+      document.querySelectorAll('.color-swatch').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-accent-btn') === color);
+      });
+      showToast('Theme color updated!');
+    }
+
+    // Font Size (A- / Normal / A+)
+    function setFontSize(size) {
+      const map = { small: '14px', normal: '16px', large: '18px' };
+      document.documentElement.style.setProperty('--base-font-size', map[size] || '16px');
+      localStorage.setItem('fontSize', size);
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        const active = btn.getAttribute('data-font-btn') === size;
+        btn.classList.toggle('accent-header', active);
+        btn.classList.toggle('text-white', active);
+      });
+    }
+
+    // Language Switcher
+    const i18n = {
+      en: { nav_home: 'Home', nav_about: 'About', nav_apps: 'Apps', nav_services: 'Services', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_settings: 'Setting', hero_app_btn: 'My Released App', hero_contact_btn: 'WhatsApp Contact', released_app: 'My Released App', our_services: 'Our Services', about_me: 'About Me', my_projects: 'My Projects & Profile', quick_links: 'Quick Links', thank_you: 'Thank You!', settings_title: 'Settings' },
+      ne: { nav_home: 'होम', nav_about: 'परिचय', nav_apps: 'एप्स', nav_services: 'सेवाहरू', nav_contact: 'सम्पर्क', nav_privacy: 'गोपनीयता', nav_terms: 'नियमहरू', nav_settings: 'सेटिङ', hero_app_btn: 'मेरो प्रकाशित एप', hero_contact_btn: 'ह्वाट्सएप सम्पर्क', released_app: 'मेरो प्रकाशित एप', our_services: 'हाम्रा सेवाहरू', about_me: 'मेरो बारेमा', my_projects: 'मेरा प्रोजेक्ट र प्रोफाइल', quick_links: 'द्रुत लिङ्कहरू', thank_you: 'धन्यवाद!', settings_title: 'सेटिङहरू' },
+      hi: { nav_home: 'होम', nav_about: 'परिचय', nav_apps: 'ऐप्स', nav_services: 'सेवाएँ', nav_contact: 'संपर्क', nav_privacy: 'गोपनीयता', nav_terms: 'शर्तें', nav_settings: 'सेटिंग', hero_app_btn: 'मेरा प्रकाशित ऐप', hero_contact_btn: 'व्हाट्सएप संपर्क', released_app: 'मेरा प्रकाशित ऐप', our_services: 'हमारी सेवाएँ', about_me: 'मेरे बारे में', my_projects: 'मेरे प्रोजेक्ट्स', quick_links: 'त्वरित लिंक', thank_you: 'धन्यवाद!', settings_title: 'सेटिंग्स' }
+    };
     function changeLanguage(lang) {
+      localStorage.setItem('lang', lang);
       const dict = i18n[lang] || i18n.en;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
+      const sel = document.getElementById('settingsLangSelect');
+      if (sel) sel.value = lang;
     }
 
-    // Modal Helpers
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-    }
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
-    function openInfoModal(title, body) {
-      document.getElementById('infoModalTitle').textContent = title;
-      document.getElementById('infoModalBody').textContent = body;
-      openModal('infoModal');
-    }
-    function openServiceModal(title, body) {
-      openInfoModal(title, body);
+    // Settings Toggles & Actions
+    function saveSettingToggle(key, val) {
+      localStorage.setItem('setting_' + key, val ? '1' : '0');
+      showToast('Setting saved!');
     }
 
-    // Contact Form Submission (No alert())
+    function checkUpdates() {
+      const btn = document.getElementById('checkUpdateBtn');
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+      setTimeout(() => {
+        btn.textContent = 'Up to Date';
+        showToast('तपाईँसँग नवीनतम संस्करण (v2.0) छ!');
+      }, 900);
+    }
+
+    function clearAppCache() {
+      localStorage.removeItem('setting_autoUpdate');
+      localStorage.removeItem('setting_downloadNotif');
+      localStorage.removeItem('setting_dataSaver');
+      showToast('क्यास सफलतापूर्वक क्लियर भयो!');
+    }
+
+    function clearAppHistory() {
+      sessionStorage.clear();
+      showToast('ब्राउजिङ हिस्ट्री क्लियर भयो!');
+    }
+
+    // Edit Profile Modal
+    function openEditProfileModal() {
+      const p = JSON.parse(localStorage.getItem('userProfile') || 'null') || CONFIG;
+      document.getElementById('editName').value = p.name;
+      document.getElementById('editEmail').value = p.email;
+      document.getElementById('editPhone').value = p.phone;
+      document.getElementById('editLocation').value = p.location;
+      document.getElementById('editProfileModal').classList.add('open');
+    }
+    function closeEditProfileModal() {
+      document.getElementById('editProfileModal').classList.remove('open');
+    }
+    function applyProfileData(p) {
+      document.querySelectorAll('[data-profile="name"]').forEach(el => el.textContent = p.name);
+      document.querySelectorAll('[data-profile="email"]').forEach(el => el.textContent = p.email);
+      document.querySelectorAll('[data-profile="phone"]').forEach(el => el.textContent = p.phone);
+      document.querySelectorAll('[data-profile="location"]').forEach(el => el.textContent = p.location);
+    }
+    function saveProfile(e) {
+      e.preventDefault();
+      const updated = {
+        name: document.getElementById('editName').value.trim(),
+        email: document.getElementById('editEmail').value.trim(),
+        phone: document.getElementById('editPhone').value.trim(),
+        location: document.getElementById('editLocation').value.trim()
+      };
+      localStorage.setItem('userProfile', JSON.stringify(updated));
+      applyProfileData(updated);
+      closeEditProfileModal();
+      showToast('प्रोफाइल सफलतापूर्वक अपडेट भयो!');
+    }
+
+    // Detail Modal
+    function openDetailModal(key) {
+      const item = DETAILS_DATA[key];
+      if (!item) return;
+      document.getElementById('modalHeader').className = `bg-gradient-to-r ${item.gradient} p-6 text-white relative`;
+      document.getElementById('modalIcon').className = `${item.icon} text-3xl text-white`;
+      document.getElementById('modalBadge').textContent = item.badge;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSubtitle').textContent = item.subtitle;
+      document.getElementById('modalDesc').textContent = item.desc;
+      document.getElementById('modalHighlights').innerHTML = item.highlights.map(h => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-green-500 mt-0.5"></i><span>${h}</span></li>`).join('');
+      document.getElementById('modalTags').innerHTML = item.tags.map(t => `<span class="px-3 py-1 rounded-full bg-blue-50 dark:bg-slate-800 border border-blue-200 dark:border-slate-700 text-xs font-bold">${t}</span>`).join('');
+      document.getElementById('detailModal').classList.add('open');
+    }
+    function closeDetailModal() { document.getElementById('detailModal').classList.remove('open'); }
+    function handleBackdropClick(e) { if (e.target.id === 'detailModal') closeDetailModal(); }
+
+    // Toast & Contact Form
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
     function handleContactSubmit(e) {
       e.preventDefault();
-      document.getElementById('contactSuccess').classList.remove('hidden');
       e.target.reset();
-      setTimeout(() => {
-        document.getElementById('contactSuccess').classList.add('hidden');
-        closeModal('contactModal');
-      }, 2200);
+      showToast('धन्यवाद! तपाईँको सन्देश प्राप्त भयो।');
     }
 
-    // Close modals when clicking backdrop
-    ['contactModal', 'infoModal'].forEach(id => {
-      document.getElementById(id).addEventListener('click', (e) => {
-        if (e.target.id === id) closeModal(id);
-      });
-    });
+    // Initialize Saved Preferences on Load
+    (function init() {
+      setTheme(localStorage.getItem('theme') || 'light');
+      const savedAccent = localStorage.getItem('accent') || 'blue';
+      document.body.setAttribute('data-accent', savedAccent);
+      document.querySelectorAll('.color-swatch').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-accent-btn') === savedAccent));
+      setFontSize(localStorage.getItem('fontSize') || 'normal');
+      changeLanguage(localStorage.getItem('lang') || 'en');
+      const savedProfile = localStorage.getItem('userProfile');
+      if (savedProfile) applyProfileData(JSON.parse(savedProfile));
+    })();
   </script>
 </body>
 </html>
