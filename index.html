@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sattya Bahadur Rokaya | सत्य बहादुर रोकाया — Official Portfolio</title>
+  <title>Sattya Bahadur Rokaya — Official Portfolio</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -163,7 +163,7 @@
     }
 
     .float-hand {
-      font-family: 'Caveat', cursive;
+      font-family: 'Caveat', 'Noto Sans Devanagari', cursive;
       transform: rotate(-6deg);
       text-shadow: 0 2px 10px rgba(255,255,255,0.9);
     }
@@ -223,35 +223,34 @@
           </div>
           <div class="leading-tight">
             <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 transition" data-profile="name">Sattya Bahadur Rokaya</div>
-            <div class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-blue-200">सत्य बहादुर रोकाया</div>
           </div>
         </button>
 
         <!-- डेस्कटप मेनु बटनहरू (Gear icon हटाइएको र Terms पछाडि Setting थपिएको) -->
         <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5">
           <button onclick="switchView('home')" data-nav="home" class="nav-pill active flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
-            <i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span>
+            <i class="fa-solid fa-house"></i> <span>Home</span>
           </button>
           <button onclick="switchView('about')" data-nav="about" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
-            <i class="fa-solid fa-user"></i> <span data-i18n="nav_about">About</span>
+            <i class="fa-solid fa-user"></i> <span>About</span>
           </button>
           <button onclick="switchView('apps')" data-nav="apps" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
-            <i class="fa-solid fa-grip"></i> <span data-i18n="nav_apps">Apps</span>
+            <i class="fa-solid fa-grip"></i> <span>Apps</span>
           </button>
           <button onclick="switchView('services')" data-nav="services" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
-            <i class="fa-solid fa-wrench"></i> <span data-i18n="nav_services">Services</span>
+            <i class="fa-solid fa-wrench"></i> <span>Services</span>
           </button>
           <button onclick="switchView('contact')" data-nav="contact" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
-            <i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contact">Contact</span>
+            <i class="fa-solid fa-envelope"></i> <span>Contact</span>
           </button>
           <button onclick="switchView('privacy')" data-nav="privacy" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
-            <i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy</span>
+            <i class="fa-solid fa-shield-halved"></i> <span>Privacy</span>
           </button>
           <button onclick="switchView('terms')" data-nav="terms" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
-            <i class="fa-solid fa-file-lines"></i> <span data-i18n="nav_terms">Terms</span>
+            <i class="fa-solid fa-file-lines"></i> <span>Terms</span>
           </button>
           <button onclick="switchView('settings')" data-nav="settings" class="nav-pill flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-slate-800 dark:text-slate-100 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition">
-            <i class="fa-solid fa-sliders"></i> <span data-i18n="nav_settings">Setting</span>
+            <i class="fa-solid fa-sliders"></i> <span>Setting</span>
           </button>
         </nav>
 
@@ -265,14 +264,14 @@
     <!-- मोबाइल मेनु ड्रअर -->
     <div id="mobileMenu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto glass-nav rounded-2xl p-4 shadow-xl">
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="switchView('home'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></button>
-        <button onclick="switchView('about'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-user"></i> <span data-i18n="nav_about">About</span></button>
-        <button onclick="switchView('apps'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-grip"></i> <span data-i18n="nav_apps">Apps</span></button>
-        <button onclick="switchView('services'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-wrench"></i> <span data-i18n="nav_services">Services</span></button>
-        <button onclick="switchView('contact'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contact">Contact</span></button>
-        <button onclick="switchView('privacy'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_privacy">Privacy</span></button>
-        <button onclick="switchView('terms'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-file-lines"></i> <span data-i18n="nav_terms">Terms</span></button>
-        <button onclick="switchView('settings'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-sliders"></i> <span data-i18n="nav_settings">Setting</span></button>
+        <button onclick="switchView('home'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold"><i class="fa-solid fa-house"></i> <span>Home</span></button>
+        <button onclick="switchView('about'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-user"></i> <span>About</span></button>
+        <button onclick="switchView('apps'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-grip"></i> <span>Apps</span></button>
+        <button onclick="switchView('services'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-wrench"></i> <span>Services</span></button>
+        <button onclick="switchView('contact'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-envelope"></i> <span>Contact</span></button>
+        <button onclick="switchView('privacy'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-shield-halved"></i> <span>Privacy</span></button>
+        <button onclick="switchView('terms'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-file-lines"></i> <span>Terms</span></button>
+        <button onclick="switchView('settings'); toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold"><i class="fa-solid fa-sliders"></i> <span>Setting</span></button>
       </div>
     </div>
   </header>
@@ -305,9 +304,6 @@
                   <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#0a236b] dark:text-white tracking-tight leading-tight drop-shadow-sm" data-profile="name">
                     Sattya Bahadur Rokaya
                   </h1>
-                  <div class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0b2a82] dark:text-sky-300 mt-0.5 leading-snug">
-                    सत्य बहादुर रोकाया
-                  </div>
                 </div>
               </div>
 
@@ -329,7 +325,7 @@
                 <button onclick="switchView('apps')" class="btn-pill-green w-full sm:w-auto px-6 py-3 rounded-full text-white flex items-center justify-center gap-3 transition">
                   <i class="fa-brands fa-google-play text-2xl"></i>
                   <div class="text-left leading-tight">
-                    <div class="text-sm sm:text-base font-extrabold" data-i18n="hero_app_btn">My Released App</div>
+                    <div class="text-sm sm:text-base font-extrabold">My Released App</div>
                     <div class="text-[11px] font-medium opacity-95">View on Google Play <i class="fa-solid fa-arrow-right ml-0.5"></i></div>
                   </div>
                 </button>
@@ -337,7 +333,7 @@
                 <a href="https://wa.me/9779842350426" target="_blank" rel="noopener" data-config-href="whatsappUrl" class="btn-pill-primary w-full sm:w-auto px-6 py-3 rounded-full text-white flex items-center justify-center gap-3 transition">
                   <i class="fa-brands fa-whatsapp text-2xl"></i>
                   <div class="text-left leading-tight">
-                    <div class="text-sm sm:text-base font-extrabold" data-i18n="hero_contact_btn">WhatsApp Contact</div>
+                    <div class="text-sm sm:text-base font-extrabold">WhatsApp Contact</div>
                     <div class="text-[11px] font-medium opacity-95" data-config-text="phone">9842350426</div>
                   </div>
                 </a>
@@ -352,7 +348,6 @@
 
               <div class="relative w-64 sm:w-72 md:w-80 aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white/90 shadow-2xl bg-gradient-to-b from-sky-200 to-blue-900">
                 <img src="sattyahimal.jpg"
-  
                      alt="Sattya Bahadur Rokaya in Dolpa" class="w-full h-full object-cover" />
               </div>
             </div>
@@ -367,7 +362,7 @@
           <!-- Left: Contact Nepal Card -->
           <div class="lg:col-span-5 relative pt-4 flex">
             <div class="absolute top-0 left-5 z-10 bg-gradient-to-r from-green-600 to-emerald-500 text-white px-5 py-1.5 rounded-full text-sm font-extrabold shadow-md flex items-center gap-2 border-2 border-white">
-              <span data-i18n="released_app">My Released App</span>
+              <span>My Released App</span>
               <i class="fa-solid fa-circle-check"></i>
             </div>
 
@@ -376,7 +371,6 @@
                 <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
                   <div class="flex items-center gap-3">
                     <img src="contactnepal.jpg"
-                         
                          alt="Contact Nepal Logo" class="w-16 h-16 rounded-2xl object-cover shadow-lg border-2 border-white shrink-0" />
                     <div>
                       <h2 class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Contact Nepal</h2>
@@ -416,7 +410,7 @@
           <div class="lg:col-span-7 relative pt-4 flex">
             <div class="absolute top-0 left-5 z-10 accent-header text-white px-5 py-1.5 rounded-full text-sm font-extrabold shadow-md flex items-center gap-2 border-2 border-white">
               <i class="fa-solid fa-star text-yellow-300"></i>
-              <span data-i18n="our_services">Our Services</span>
+              <span>Our Services</span>
             </div>
 
             <div class="surface-card w-full rounded-[24px] p-4 sm:p-5 pt-8 flex flex-col justify-center">
@@ -481,12 +475,11 @@
             <div>
               <div class="flex items-center gap-2.5 mb-3.5">
                 <span class="w-8 h-8 rounded-lg accent-header text-white flex items-center justify-center shadow-sm"><i class="fa-solid fa-user"></i></span>
-                <h2 class="text-lg font-extrabold text-blue-900 dark:text-white" data-i18n="about_me">About Me</h2>
+                <h2 class="text-lg font-extrabold text-blue-900 dark:text-white">About Me</h2>
               </div>
               <div class="flex gap-3.5 items-start">
                 <div class="w-24 sm:w-28 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-blue-200 shadow shrink-0 bg-blue-100">
                   <img src="sattya.jpg"
-                     
                        alt="Sattya Bahadur Rokaya" class="w-full h-full object-cover" />
                 </div>
                 <p class="text-xs sm:text-[13px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
@@ -503,7 +496,7 @@
             <div>
               <div class="flex items-center gap-2.5 mb-3.5">
                 <span class="w-8 h-8 rounded-lg accent-header text-white flex items-center justify-center shadow-sm"><i class="fa-solid fa-code"></i></span>
-                <h2 class="text-lg font-extrabold text-blue-900 dark:text-white" data-i18n="my_projects">My Projects &amp; Profile</h2>
+                <h2 class="text-lg font-extrabold text-blue-900 dark:text-white">My Projects &amp; Profile</h2>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col items-center text-center justify-between">
@@ -541,7 +534,7 @@
             <div>
               <div class="flex items-center gap-2 mb-4">
                 <i class="fa-solid fa-link text-sky-300 text-lg"></i>
-                <h2 class="text-lg font-extrabold" data-i18n="quick_links">Quick Links</h2>
+                <h2 class="text-lg font-extrabold">Quick Links</h2>
               </div>
               <div class="space-y-2.5">
                 <a href="https://www.facebook.com/share/1E1Rx19UNC/" target="_blank" rel="noopener" data-config-href="facebookUrl" class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition font-bold text-sm">
@@ -572,7 +565,7 @@
           <div class="relative z-10 flex flex-col items-center md:items-start mx-auto md:mx-0">
             <div class="flex items-center gap-2.5">
               <i class="fa-solid fa-heart text-red-500 text-3xl animate-pulse"></i>
-              <h2 class="font-script text-4xl sm:text-5xl font-bold text-[#0a236b] dark:text-white" data-i18n="thank_you">Thank You!</h2>
+              <h2 class="font-script text-4xl sm:text-5xl font-bold text-[#0a236b] dark:text-white">Thank You!</h2>
             </div>
             <p class="mt-1 text-xs sm:text-sm font-bold text-[#0c234d] dark:text-blue-100 max-w-xl">
               For visiting my website. Together we can build a smarter and more connected Dolpa 🇳🇵
@@ -970,7 +963,7 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div class="lg:col-span-7 text-center lg:text-left">
               <span class="inline-flex items-center gap-2.5 px-6 py-2 rounded-full accent-header text-white text-2xl sm:text-3xl font-extrabold shadow-lg border-2 border-white">
-                <i class="fa-solid fa-gear fa-spin-hover"></i> <span data-i18n="settings_title">Settings</span>
+                <i class="fa-solid fa-gear fa-spin-hover"></i> <span>Settings</span>
               </span>
               <h2 class="mt-3 font-script text-4xl sm:text-5xl font-bold text-[#0a236b] dark:text-white leading-tight">
                 Customize Your Experience...
@@ -1007,7 +1000,6 @@
                 </div>
                 <div>
                   <div class="font-extrabold text-base text-slate-900 dark:text-white leading-tight" data-profile="name">Sattya Bahadur Rokaya</div>
-                  <div class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">सत्य बहादुर रोकाया</div>
                   <button onclick="openEditProfileModal()" class="mt-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-xs font-bold transition flex items-center gap-1.5">
                     <i class="fa-solid fa-pen"></i> Edit Profile
                   </button>
@@ -1074,12 +1066,12 @@
 
               <div class="flex items-center justify-between gap-2 pt-1">
                 <div class="text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-                  <i class="fa-solid fa-globe accent-text"></i> Language
+                  <i class="fa-solid fa-globe accent-text"></i> <span>Language</span>
                 </div>
                 <select id="settingsLangSelect" onchange="changeLanguage(this.value)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-bold focus:outline-none cursor-pointer">
-                  <option value="ne">🇳🇵 नेपाली</option>
-                  <option value="en" selected>🇬🇧 English</option>
-                  <option value="hi">🇮🇳 हिन्दी</option>
+                  <option value="ne">Nepali</option>
+                  <option value="en" selected>English</option>
+                  <option value="hi">Hindi</option>
                 </select>
               </div>
             </div>
@@ -1347,7 +1339,7 @@
       <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
         <p id="modalDesc" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
         <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">मुख्य विशेषताहरू</h4>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Key Features</h4>
           <ul id="modalHighlights" class="space-y-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100"></ul>
         </div>
         <div id="modalTags" class="flex flex-wrap gap-2"></div>
@@ -1426,13 +1418,13 @@
     applyConfig();
 
     const DETAILS_DATA = {
-      service_app: { badge: 'Service • Mobile Apps', title: 'App Development', subtitle: 'Flutter & Android Apps', icon: 'fa-solid fa-mobile-screen-button', gradient: 'from-blue-600 to-sky-400', desc: 'Flutter र Dart प्रयोग गरेर आधुनिक, छिटो र बहुभाषिक Android एपहरू विकास गरिन्छ।', highlights: ['Material Design 3 UI', 'Offline caching', 'Nepali & English support', 'Play Store publishing'], tags: ['Flutter', 'Dart', 'Android', 'Firebase'] },
-      service_electrical: { badge: 'Service • Electrical', title: 'Electrical Wiring', subtitle: 'House, School & Office', icon: 'fa-solid fa-bolt', gradient: 'from-amber-500 to-yellow-400', desc: 'घर, विद्यालय र कार्यालयका लागि सुरक्षित विद्युत् वायरिङ सेवा।', highlights: ['Complete wiring', 'DB Box & MCB setup', 'Earthing & maintenance'], tags: ['Safety First', 'DB Box', 'Earthing'] },
-      service_solar: { badge: 'Service • Solar', title: 'Electrical & Solar Work', subtitle: 'Panel • Battery • Inverter', icon: 'fa-solid fa-solar-panel', gradient: 'from-emerald-600 to-teal-400', desc: 'सोलार प्यानल, ब्याट्री र इन्भर्टर सेटअप सेवा।', highlights: ['Off-grid solar setup', 'Battery bank wiring', 'Inverter installation'], tags: ['Solar', 'Battery', 'Inverter'] },
-      service_mobile: { badge: 'Service • Mobile Tech', title: 'Mobile Repair', subtitle: 'Flashing, FRP, Display/Battery', icon: 'fa-solid fa-screwdriver-wrench', gradient: 'from-purple-600 to-fuchsia-400', desc: 'मोबाइल फ्ल्यासिङ, FRP अनलक, डिस्प्ले र ब्याट्री रिप्लेसमेन्ट।', highlights: ['Firmware flashing', 'FRP solutions', 'Display & battery replacement'], tags: ['Flashing', 'FRP', 'Display'] },
-      service_content: { badge: 'Service • Media', title: 'Content Creation', subtitle: 'Facebook & TikTok Reels', icon: 'fa-solid fa-clapperboard', gradient: 'from-orange-500 to-amber-400', desc: 'आकर्षक Reels, Shorts र भिडियो एडिटिङ सेवा।', highlights: ['Facebook & TikTok reels', 'Smooth editing & color grading'], tags: ['Reels', 'DaVinci Resolve', 'TikTok'] },
-      service_graphic: { badge: 'Service • Design', title: 'Graphic Design', subtitle: 'Certificates & Event Cards', icon: 'fa-solid fa-palette', gradient: 'from-teal-600 to-cyan-400', desc: 'प्रमाणपत्र, निमन्त्रणा कार्ड, पोस्टर र थम्बनेल डिजाइन।', highlights: ['Certificates', 'Event cards', 'YouTube thumbnails'], tags: ['Canva', 'Posters', 'Logos'] },
-      service_translation: { badge: 'Service • Language', title: 'Nepali & English', subtitle: 'Translation & Support', icon: 'fa-solid fa-globe', gradient: 'from-pink-600 to-rose-400', desc: 'नेपाली र अङ्ग्रेजी अनुवाद तथा एप लोकलाइजेसन सेवा।', highlights: ['Document translation', 'Unicode typing', 'i18n JSON support'], tags: ['नेपाली', 'English', 'i18n'] },
+      service_app: { badge: 'Service • Mobile Apps', title: 'App Development', subtitle: 'Flutter & Android Apps', icon: 'fa-solid fa-mobile-screen-button', gradient: 'from-blue-600 to-sky-400', desc: 'Modern, fast and multilingual Android apps built with Flutter and Dart.', highlights: ['Material Design 3 UI', 'Offline caching', 'Nepali & English support', 'Play Store publishing'], tags: ['Flutter', 'Dart', 'Android', 'Firebase'] },
+      service_electrical: { badge: 'Service • Electrical', title: 'Electrical Wiring', subtitle: 'House, School & Office', icon: 'fa-solid fa-bolt', gradient: 'from-amber-500 to-yellow-400', desc: 'Safe electrical wiring service for homes, schools and offices.', highlights: ['Complete wiring', 'DB Box & MCB setup', 'Earthing & maintenance'], tags: ['Safety First', 'DB Box', 'Earthing'] },
+      service_solar: { badge: 'Service • Solar', title: 'Electrical & Solar Work', subtitle: 'Panel • Battery • Inverter', icon: 'fa-solid fa-solar-panel', gradient: 'from-emerald-600 to-teal-400', desc: 'Solar panel, battery and inverter setup service.', highlights: ['Off-grid solar setup', 'Battery bank wiring', 'Inverter installation'], tags: ['Solar', 'Battery', 'Inverter'] },
+      service_mobile: { badge: 'Service • Mobile Tech', title: 'Mobile Repair', subtitle: 'Flashing, FRP, Display/Battery', icon: 'fa-solid fa-screwdriver-wrench', gradient: 'from-purple-600 to-fuchsia-400', desc: 'Mobile flashing, FRP unlock, and display and battery replacement.', highlights: ['Firmware flashing', 'FRP solutions', 'Display & battery replacement'], tags: ['Flashing', 'FRP', 'Display'] },
+      service_content: { badge: 'Service • Media', title: 'Content Creation', subtitle: 'Facebook & TikTok Reels', icon: 'fa-solid fa-clapperboard', gradient: 'from-orange-500 to-amber-400', desc: 'Engaging Reels, Shorts and video editing service.', highlights: ['Facebook & TikTok reels', 'Smooth editing & color grading'], tags: ['Reels', 'DaVinci Resolve', 'TikTok'] },
+      service_graphic: { badge: 'Service • Design', title: 'Graphic Design', subtitle: 'Certificates & Event Cards', icon: 'fa-solid fa-palette', gradient: 'from-teal-600 to-cyan-400', desc: 'Certificate, invitation card, poster and thumbnail design.', highlights: ['Certificates', 'Event cards', 'YouTube thumbnails'], tags: ['Canva', 'Posters', 'Logos'] },
+      service_translation: { badge: 'Service • Language', title: 'Nepali & English', subtitle: 'Translation & Support', icon: 'fa-solid fa-globe', gradient: 'from-pink-600 to-rose-400', desc: 'Nepali and English translation and app localization service.', highlights: ['Document translation', 'Unicode typing', 'i18n JSON support'], tags: ['Nepali', 'English', 'i18n'] },
       skill_flutter: { badge: 'Skill', title: 'Flutter', subtitle: 'UI Framework', icon: 'fa-solid fa-layer-group', gradient: 'from-sky-500 to-blue-600', desc: 'Cross-platform Android app UI development.', highlights: ['Responsive widgets', 'Dark/Light themes'], tags: ['Flutter'] },
       skill_dart: { badge: 'Skill', title: 'Dart', subtitle: 'Programming Language', icon: 'fa-solid fa-diamond', gradient: 'from-blue-600 to-indigo-600', desc: 'Clean, null-safe application logic.', highlights: ['Async/Await', 'JSON parsing'], tags: ['Dart'] },
       skill_android: { badge: 'Skill', title: 'Android Dev', subtitle: 'Build & Publish', icon: 'fa-brands fa-android', gradient: 'from-green-600 to-emerald-500', desc: 'APK/AAB builds and Play Console publishing.', highlights: ['Signed releases', 'Optimization'], tags: ['Android'] },
@@ -1442,7 +1434,7 @@
       skill_uiux: { badge: 'Skill', title: 'UI/UX Design', subtitle: 'Design', icon: 'fa-solid fa-palette', gradient: 'from-purple-600 to-pink-500', desc: 'Clean and user-friendly layouts.', highlights: ['Mobile-first', 'Accessible colors'], tags: ['UI/UX'] },
       skill_video: { badge: 'Skill', title: 'Video Editing', subtitle: 'Media', icon: 'fa-solid fa-clapperboard', gradient: 'from-indigo-600 to-blue-500', desc: 'DaVinci Resolve & CapCut editing.', highlights: ['Color grading', 'Reels editing'], tags: ['Video'] },
       skill_graphic: { badge: 'Skill', title: 'Graphic Design', subtitle: 'Visuals', icon: 'fa-solid fa-pen-nib', gradient: 'from-pink-600 to-rose-500', desc: 'Certificates, invitations & banners.', highlights: ['Print-ready', 'Social graphics'], tags: ['Design'] },
-      skill_lang: { badge: 'Skill', title: 'Nepali & English', subtitle: 'Bilingual', icon: 'fa-solid fa-globe', gradient: 'from-blue-600 to-cyan-500', desc: 'Dual-language apps & translation.', highlights: ['Translation', 'Localization'], tags: ['नेपाली', 'English'] }
+      skill_lang: { badge: 'Skill', title: 'Nepali & English', subtitle: 'Bilingual', icon: 'fa-solid fa-globe', gradient: 'from-blue-600 to-cyan-500', desc: 'Dual-language apps & translation.', highlights: ['Translation', 'Localization'], tags: ['Nepali', 'English'] }
     };
 
     // Multi-view SPA
@@ -1502,23 +1494,6 @@
       });
     }
 
-    // Language Switcher
-    const i18n = {
-      en: { nav_home: 'Home', nav_about: 'About', nav_apps: 'Apps', nav_services: 'Services', nav_contact: 'Contact', nav_privacy: 'Privacy', nav_terms: 'Terms', nav_settings: 'Setting', hero_app_btn: 'My Released App', hero_contact_btn: 'WhatsApp Contact', released_app: 'My Released App', our_services: 'Our Services', about_me: 'About Me', my_projects: 'My Projects & Profile', quick_links: 'Quick Links', thank_you: 'Thank You!', settings_title: 'Settings' },
-      ne: { nav_home: 'होम', nav_about: 'परिचय', nav_apps: 'एप्स', nav_services: 'सेवाहरू', nav_contact: 'सम्पर्क', nav_privacy: 'गोपनीयता', nav_terms: 'नियमहरू', nav_settings: 'सेटिङ', hero_app_btn: 'मेरो प्रकाशित एप', hero_contact_btn: 'ह्वाट्सएप सम्पर्क', released_app: 'मेरो प्रकाशित एप', our_services: 'हाम्रा सेवाहरू', about_me: 'मेरो बारेमा', my_projects: 'मेरा प्रोजेक्ट र प्रोफाइल', quick_links: 'द्रुत लिङ्कहरू', thank_you: 'धन्यवाद!', settings_title: 'सेटिङहरू' },
-      hi: { nav_home: 'होम', nav_about: 'परिचय', nav_apps: 'ऐप्स', nav_services: 'सेवाएँ', nav_contact: 'संपर्क', nav_privacy: 'गोपनीयता', nav_terms: 'शर्तें', nav_settings: 'सेटिंग', hero_app_btn: 'मेरा प्रकाशित ऐप', hero_contact_btn: 'व्हाट्सएप संपर्क', released_app: 'मेरा प्रकाशित ऐप', our_services: 'हमारी सेवाएँ', about_me: 'मेरे बारे में', my_projects: 'मेरे प्रोजेक्ट्स', quick_links: 'त्वरित लिंक', thank_you: 'धन्यवाद!', settings_title: 'सेटिंग्स' }
-    };
-    function changeLanguage(lang) {
-      localStorage.setItem('lang', lang);
-      const dict = i18n[lang] || i18n.en;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
-      });
-      const sel = document.getElementById('settingsLangSelect');
-      if (sel) sel.value = lang;
-    }
-
     // Settings Toggles & Actions
     function saveSettingToggle(key, val) {
       localStorage.setItem('setting_' + key, val ? '1' : '0');
@@ -1530,7 +1505,7 @@
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
       setTimeout(() => {
         btn.textContent = 'Up to Date';
-        showToast('तपाईँसँग नवीनतम संस्करण (v2.0) छ!');
+        showToast('You have the latest version (v2.0)!');
       }, 900);
     }
 
@@ -1538,12 +1513,12 @@
       localStorage.removeItem('setting_autoUpdate');
       localStorage.removeItem('setting_downloadNotif');
       localStorage.removeItem('setting_dataSaver');
-      showToast('क्यास सफलतापूर्वक क्लियर भयो!');
+      showToast('Cache cleared successfully!');
     }
 
     function clearAppHistory() {
       sessionStorage.clear();
-      showToast('ब्राउजिङ हिस्ट्री क्लियर भयो!');
+      showToast('Browsing history cleared!');
     }
 
     // Edit Profile Modal
@@ -1575,7 +1550,7 @@
       localStorage.setItem('userProfile', JSON.stringify(updated));
       applyProfileData(updated);
       closeEditProfileModal();
-      showToast('प्रोफाइल सफलतापूर्वक अपडेट भयो!');
+      showToast('Profile updated successfully!');
     }
 
     // Detail Modal
@@ -1605,7 +1580,7 @@
     function handleContactSubmit(e) {
       e.preventDefault();
       e.target.reset();
-      showToast('धन्यवाद! तपाईँको सन्देश प्राप्त भयो।');
+      showToast('Thank you! Your message has been received.');
     }
 
     // Initialize Saved Preferences on Load
@@ -1615,10 +1590,328 @@
       document.body.setAttribute('data-accent', savedAccent);
       document.querySelectorAll('.color-swatch').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-accent-btn') === savedAccent));
       setFontSize(localStorage.getItem('fontSize') || 'normal');
-      changeLanguage(localStorage.getItem('lang') || 'en');
       const savedProfile = localStorage.getItem('userProfile');
       if (savedProfile) applyProfileData(JSON.parse(savedProfile));
     })();
+  </script>
+
+  <!-- ==================== LANGUAGE SYSTEM (English / Nepali / Hindi) ==================== -->
+  <script>
+/* English is the default; Nepali and Hindi are chosen from the Setting tab. */
+(function () {
+  'use strict';
+
+  // English text on the page -> [Nepali, Hindi]
+  const EN = {
+    // Name, address, brands
+    'Sattya Bahadur Rokaya': ['सत्य बहादुर रोकाया', 'सत्य बहादुर रोकाया'],
+    'by Sattya Bahadur Rokaya': ['सत्य बहादुर रोकायाद्वारा', 'सत्य बहादुर रोकाया द्वारा'],
+    'Mudkechula Rural Municipality - 8, Okta, Dolpa, Karnali Province, Nepal (21400)': ['मुड्केचुला गाउँपालिका - ८, ओक्टा, डोल्पा, कर्णाली प्रदेश, नेपाल (२१४००)', 'मुड़केचुला ग्रामीण नगरपालिका - 8, ओक्टा, डोल्पा, कर्णाली प्रदेश, नेपाल (21400)'],
+    'Mudkechula Rural Municipality - 8, Okta, Dolpa, Nepal': ['मुड्केचुला गाउँपालिका - ८, ओक्टा, डोल्पा, नेपाल', 'मुड़केचुला ग्रामीण नगरपालिका - 8, ओक्टा, डोल्पा, नेपाल'],
+    'Contact Nepal': ['कन्ट्याक्ट नेपाल', 'कॉन्टैक्ट नेपाल'],
+    'Facebook': ['फेसबुक', 'फ़ेसबुक'], 'TikTok': ['टिकटक', 'टिकटॉक'], 'WhatsApp': ['ह्वाट्सएप', 'व्हाट्सएप'],
+    'YouTube': ['युट्युब', 'यूट्यूब'], 'GitHub': ['गिटहब', 'गिटहब'], 'GitHub Pages': ['गिटहब पेजेस', 'गिटहब पेजेस'],
+    'Google Play': ['गुगल प्ले', 'गूगल प्ले'], '@sattyabahadurrokaya': ['@sattyabahadurrokaya', '@sattyabahadurrokaya'],
+
+    // Navigation and headings
+    'Home': ['होम', 'होम'], 'About': ['परिचय', 'परिचय'], 'Apps': ['एपहरू', 'ऐप्स'], 'Services': ['सेवाहरू', 'सेवाएँ'],
+    'Contact': ['सम्पर्क', 'संपर्क'], 'Privacy': ['गोपनीयता', 'गोपनीयता'], 'Terms': ['सर्तहरू', 'शर्तें'],
+    'Setting': ['सेटिङ', 'सेटिंग'], 'Settings': ['सेटिङहरू', 'सेटिंग्स'],
+    'My Released App': ['मेरो प्रकाशित एप', 'मेरा प्रकाशित ऐप'], 'Our Services': ['हाम्रा सेवाहरू', 'हमारी सेवाएँ'],
+    'About Me': ['मेरो बारेमा', 'मेरे बारे में'], 'My Projects & Profile': ['मेरा परियोजना र प्रोफाइल', 'मेरे प्रोजेक्ट और प्रोफ़ाइल'],
+    'Quick Links': ['द्रुत लिङ्कहरू', 'त्वरित लिंक'], 'Thank You!': ['धन्यवाद!', 'धन्यवाद!'],
+
+    // Home
+    'Flutter & Android App Developer': ['फ्लटर र एन्ड्रोइड एप विकासकर्ता', 'फ़्लटर और एंड्रॉइड ऐप डेवलपर'],
+    'Electrical & Solar Wiring Technician': ['विद्युत् तथा सोलार वायरिङ प्राविधिक', 'इलेक्ट्रिकल और सोलर वायरिंग तकनीशियन'],
+    'Mobile Repair Specialist': ['मोबाइल मर्मत विशेषज्ञ', 'मोबाइल रिपेयर विशेषज्ञ'],
+    'Digital Creator': ['डिजिटल सर्जक', 'डिजिटल क्रिएटर'],
+    'View on Google Play': ['गुगल प्लेमा हेर्नुहोस्', 'गूगल प्ले पर देखें'],
+    'WhatsApp Contact': ['ह्वाट्सएप सम्पर्क', 'व्हाट्सएप संपर्क'],
+    'Innovate': ['नवप्रवर्तन', 'नवाचार'], 'Create': ['सिर्जना', 'सृजन'], 'Serve': ['सेवा', 'सेवा'],
+    'Scan • Connect • Recharge • Donate': ['स्क्यान • जडान • रिचार्ज • सहयोग', 'स्कैन • कनेक्ट • रिचार्ज • दान'],
+    'QR Scan': ['क्युआर स्क्यान', 'क्यूआर स्कैन'], 'Wi-Fi Connect': ['वाइफाइ जडान', 'वाई-फ़ाई कनेक्ट'],
+    'NTC/Ncell Recharge': ['एनटीसी/एनसेल रिचार्ज', 'एनटीसी/एनसेल रिचार्ज'],
+    'Offline Saved Numbers': ['अफलाइन सुरक्षित नम्बरहरू', 'ऑफ़लाइन सहेजे गए नंबर'],
+    'Local Favorites': ['स्थानीय मनपर्ने सूची', 'स्थानीय पसंदीदा'], 'Multi-Language': ['बहुभाषिक', 'बहुभाषी'],
+    'GET IT ON': ['यहाँबाट पाउनुहोस्', 'यहाँ से पाएँ'],
+    'Electrical Wiring': ['विद्युत् वायरिङ', 'बिजली वायरिंग'],
+    '(House • School • Office)': ['(घर • विद्यालय • कार्यालय)', '(घर • स्कूल • कार्यालय)'],
+    'Solar Wiring & Setup': ['सोलार वायरिङ र जडान', 'सोलर वायरिंग और सेटअप'],
+    '(Panel • Battery • Inverter)': ['(प्यानल • ब्याट्री • इन्भर्टर)', '(पैनल • बैटरी • इन्वर्टर)'],
+    'Android / Flutter App Dev': ['एन्ड्रोइड / फ्लटर एप विकास', 'एंड्रॉइड / फ़्लटर ऐप विकास'],
+    '(Custom Mobile Apps)': ['(आवश्यकताअनुसार मोबाइल एप)', '(कस्टम मोबाइल ऐप)'],
+    'Mobile Repair': ['मोबाइल मर्मत', 'मोबाइल रिपेयर'],
+    '(Flashing, FRP, Display/Battery)': ['(फ्ल्यासिङ, एफआरपी, डिस्प्ले/ब्याट्री)', '(फ़्लैशिंग, एफआरपी, डिस्प्ले/बैटरी)'],
+    'Graphic Design': ['ग्राफिक डिजाइन', 'ग्राफ़िक डिज़ाइन'],
+    '(Certificates & Invitations)': ['(प्रमाणपत्र र निमन्त्रणा)', '(प्रमाणपत्र और निमंत्रण)'],
+    'Learn More': ['थप जान्नुहोस्', 'और जानें'], 'View All Services': ['सबै सेवा हेर्नुहोस्', 'सभी सेवाएँ देखें'],
+    'Read More': ['थप पढ्नुहोस्', 'और पढ़ें'],
+    'Connect • Recharge • Scan': ['जडान • रिचार्ज • स्क्यान', 'कनेक्ट • रिचार्ज • स्कैन'],
+    'View on Play Store': ['प्ले स्टोरमा हेर्नुहोस्', 'प्ले स्टोर पर देखें'],
+    'Official Facebook & TikTok': ['आधिकारिक फेसबुक र टिकटक', 'आधिकारिक फ़ेसबुक और टिकटॉक'],
+    'Facebook Profile': ['फेसबुक प्रोफाइल', 'फ़ेसबुक प्रोफ़ाइल'], 'TikTok Profile': ['टिकटक प्रोफाइल', 'टिकटॉक प्रोफ़ाइल'],
+    'Stay Connected with Me': ['मसँग जोडिनुहोस्', 'मुझसे जुड़े रहें'],
+    'For visiting my website. Together we can build a smarter and more connected Dolpa 🇳🇵': ['मेरो वेबसाइटमा आउनुभएकोमा। सँगै मिलेर अझ स्मार्ट र जोडिएको डोल्पा बनाऔँ 🇳🇵', 'मेरी वेबसाइट पर आने के लिए। साथ मिलकर अधिक स्मार्ट और जुड़ा हुआ डोल्पा बनाएँ 🇳🇵'],
+    'Explore My Work': ['मेरो काम हेर्नुहोस्', 'मेरा काम देखें'],
+
+    // About
+    'Let me introduce': ['म आफ्नो', 'मैं अपना'], 'myself...': ['परिचय दिन्छु...', 'परिचय देता हूँ...'],
+    'Dream Big,': ['ठूलो सपना,', 'बड़े सपने,'], 'Work Hard,': ['कडा मेहनत,', 'कड़ी मेहनत,'], 'Achieve More...': ['धेरै सफलता...', 'अधिक सफलता...'],
+    'My Skills': ['मेरा सीपहरू', 'मेरे कौशल'], 'Tap any skill': ['कुनै सीप थिच्नुहोस्', 'किसी कौशल पर टैप करें'],
+    'Flutter': ['फ्लटर', 'फ़्लटर'], 'Dart': ['डार्ट', 'डार्ट'], 'Android Dev': ['एन्ड्रोइड विकास', 'एंड्रॉइड विकास'],
+    'Solar & Inverter': ['सोलार र इन्भर्टर', 'सोलर और इन्वर्टर'], 'UI/UX Design': ['यूआई/यूएक्स डिजाइन', 'यूआई/यूएक्स डिज़ाइन'],
+    'Video Editing': ['भिडियो सम्पादन', 'वीडियो एडिटिंग'], 'Nepali & English': ['नेपाली र अंग्रेजी', 'नेपाली और अंग्रेज़ी'],
+    'My Experience': ['मेरो अनुभव', 'मेरा अनुभव'], 'App Development': ['एप विकास', 'ऐप विकास'],
+    'Flutter & Android Apps': ['फ्लटर र एन्ड्रोइड एप', 'फ़्लटर और एंड्रॉइड ऐप'],
+    'Electrical & Solar Work': ['विद्युत् तथा सोलार काम', 'बिजली और सोलर कार्य'],
+    'House, School & Office': ['घर, विद्यालय र कार्यालय', 'घर, स्कूल और कार्यालय'],
+    'Flashing, FRP, Display/Battery': ['फ्ल्यासिङ, एफआरपी, डिस्प्ले/ब्याट्री', 'फ़्लैशिंग, एफआरपी, डिस्प्ले/बैटरी'],
+    'Content Creation': ['सामग्री निर्माण', 'कंटेंट निर्माण'], 'Facebook & TikTok Reels': ['फेसबुक र टिकटक रिल्स', 'फ़ेसबुक और टिकटॉक रील्स'],
+    'Dolpa – My Pride': ['डोल्पा – मेरो गौरव', 'डोल्पा – मेरा गौरव'],
+
+    // Apps
+    'Apps & Projects': ['एप र परियोजनाहरू', 'ऐप्स और प्रोजेक्ट'],
+    'Innovate • Build • Empower': ['नवप्रवर्तन • निर्माण • सशक्तीकरण', 'नवाचार • निर्माण • सशक्तिकरण'],
+    'Here are my Android apps and creative projects developed with Flutter & Dart.': ['फ्लटर र डार्टबाट बनाइएका मेरा एन्ड्रोइड एप र सिर्जनात्मक परियोजनाहरू यहाँ छन्।', 'फ़्लटर और डार्ट से बने मेरे एंड्रॉइड ऐप और रचनात्मक प्रोजेक्ट यहाँ हैं।'],
+    'Technology': ['राम्रो भोलिका', 'बेहतर कल'], 'for a Better': ['लागि', 'के लिए'], 'Tomorrow...': ['प्रविधि...', 'तकनीक...'],
+    'RELEASED APP': ['प्रकाशित एप', 'प्रकाशित ऐप'], 'Key Features': ['मुख्य विशेषताहरू', 'मुख्य विशेषताएँ'],
+    'Open on Play Store': ['प्ले स्टोरमा खोल्नुहोस्', 'प्ले स्टोर पर खोलें'], 'Download Now': ['अहिले डाउनलोड गर्नुहोस्', 'अभी डाउनलोड करें'],
+    'Follow Sattya Bahadur Rokaya': ['सत्य बहादुर रोकायालाई फलो गर्नुहोस्', 'सत्य बहादुर रोकाया को फ़ॉलो करें'],
+    'Connect on Facebook and TikTok for app updates, tech tips, and reels.': ['एप अपडेट, प्रविधि सुझाव र रिल्सका लागि फेसबुक र टिकटकमा जोडिनुहोस्।', 'ऐप अपडेट, तकनीकी सुझाव और रील्स के लिए फ़ेसबुक और टिकटॉक पर जुड़ें।'],
+    'Visit Facebook Profile': ['फेसबुक प्रोफाइल हेर्नुहोस्', 'फ़ेसबुक प्रोफ़ाइल देखें'], 'Visit TikTok Profile': ['टिकटक प्रोफाइल हेर्नुहोस्', 'टिकटॉक प्रोफ़ाइल देखें'],
+
+    // Services
+    'Smart Solutions for a': ['स्मार्ट समाधान,', 'स्मार्ट समाधान,'], 'Better Life': ['राम्रो जीवन', 'बेहतर जीवन'],
+    'Digital and technical services to help individuals, communities and businesses across Dolpa and Nepal.': ['डोल्पा र नेपालभरका व्यक्ति, समुदाय तथा व्यवसायका लागि डिजिटल र प्राविधिक सेवाहरू।', 'डोल्पा और पूरे नेपाल के लोगों, समुदायों और व्यवसायों के लिए डिजिटल और तकनीकी सेवाएँ।'],
+    'Certificates & Event Cards': ['प्रमाणपत्र र कार्यक्रम कार्ड', 'प्रमाणपत्र और इवेंट कार्ड'],
+    'Translation & Support': ['अनुवाद र सहयोग', 'अनुवाद और सहायता'],
+
+    // Contact
+    "Let's Connect": ['आउनुहोस्,', 'आइए,'], 'Together...': ['जोडिऔँ...', 'जुड़ें...'],
+    'Have any query, suggestion, or need support? Reach out directly via phone, WhatsApp, email, Facebook or TikTok.': ['कुनै जिज्ञासा, सुझाव वा सहयोग चाहिएको छ? फोन, ह्वाट्सएप, इमेल, फेसबुक वा टिकटकबाट सिधै सम्पर्क गर्नुहोस्।', 'कोई सवाल, सुझाव या सहायता चाहिए? फ़ोन, व्हाट्सएप, ईमेल, फ़ेसबुक या टिकटॉक से सीधे संपर्क करें।'],
+    'Contact Information': ['सम्पर्क विवरण', 'संपर्क जानकारी'], 'Phone': ['फोन', 'फ़ोन'], 'Call Now': ['कल गर्नुहोस्', 'कॉल करें'],
+    'WhatsApp Direct Chat': ['ह्वाट्सएप सिधा कुराकानी', 'व्हाट्सएप सीधी चैट'], 'Chat Now': ['कुराकानी गर्नुहोस्', 'चैट करें'],
+    'Email Address': ['इमेल ठेगाना', 'ईमेल पता'], 'Email Me': ['इमेल गर्नुहोस्', 'ईमेल करें'], 'Follow': ['फलो गर्नुहोस्', 'फ़ॉलो करें'],
+    'Send a Message': ['सन्देश पठाउनुहोस्', 'संदेश भेजें'], 'Send Message': ['सन्देश पठाउनुहोस्', 'संदेश भेजें'],
+    'Your Name *': ['तपाईंको नाम *', 'आपका नाम *'], 'Your Email *': ['तपाईंको इमेल *', 'आपका ईमेल *'], 'Your Message *': ['तपाईंको सन्देश *', 'आपका संदेश *'],
+
+    // Privacy and terms
+    'Privacy Policy': ['गोपनीयता नीति', 'गोपनीयता नीति'], 'Your Privacy, Our Priority': ['तपाईंको गोपनीयता, हाम्रो प्राथमिकता', 'आपकी गोपनीयता, हमारी प्राथमिकता'],
+    'We respect your privacy. This website uses local browser storage solely to save your preferred theme (Light/Dark/Auto), primary color, font size, language, and notification preferences.': ['हामी तपाईंको गोपनीयताको सम्मान गर्छौँ। यो वेबसाइटले थिम (उज्यालो/अँध्यारो/स्वतः), मुख्य रङ, अक्षरको आकार, भाषा र सूचना रोजाइ सुरक्षित गर्न मात्र ब्राउजरको स्थानीय भण्डार प्रयोग गर्छ।', 'हम आपकी गोपनीयता का सम्मान करते हैं। यह वेबसाइट केवल थीम (लाइट/डार्क/ऑटो), मुख्य रंग, फ़ॉन्ट आकार, भाषा और सूचना पसंद सहेजने के लिए ब्राउज़र के स्थानीय स्टोरेज का उपयोग करती है।'],
+    'Open Settings': ['सेटिङ खोल्नुहोस्', 'सेटिंग्स खोलें'], 'Terms & Conditions': ['नियम तथा सर्तहरू', 'नियम और शर्तें'],
+    'Terms of Use': ['प्रयोगका सर्तहरू', 'उपयोग की शर्तें'], 'Back to Home': ['होममा फर्कनुहोस्', 'होम पर लौटें'],
+
+    // Settings page
+    'Customize Your Experience...': ['आफ्नो अनुभव मिलाउनुहोस्...', 'अपना अनुभव अनुकूलित करें...'],
+    'Manage your profile, appearance, multi-theme colors, language, notifications, and data settings.': ['आफ्नो प्रोफाइल, रूप, थिम रङ, भाषा, सूचना र डेटा सेटिङ व्यवस्थापन गर्नुहोस्।', 'अपनी प्रोफ़ाइल, रूप, थीम रंग, भाषा, सूचना और डेटा सेटिंग्स प्रबंधित करें।'],
+    'Smart': ['स्मार्ट', 'स्मार्ट'], 'Settings...': ['सेटिङ...', 'सेटिंग्स...'], 'Smart You...': ['स्मार्ट तपाईं...', 'स्मार्ट आप...'],
+    'Personal Settings': ['व्यक्तिगत सेटिङ', 'व्यक्तिगत सेटिंग्स'], 'Edit Profile': ['प्रोफाइल सम्पादन', 'प्रोफ़ाइल संपादित करें'],
+    'Email': ['इमेल', 'ईमेल'], 'Phone / WhatsApp': ['फोन / ह्वाट्सएप', 'फ़ोन / व्हाट्सएप'], 'Location': ['ठेगाना', 'स्थान'],
+    'Appearance': ['रूप', 'रूप-रंग'], 'Theme Mode': ['थिम मोड', 'थीम मोड'], 'Light': ['उज्यालो', 'लाइट'], 'Dark': ['अँध्यारो', 'डार्क'], 'Auto': ['स्वतः', 'ऑटो'],
+    'Primary Color': ['मुख्य रङ', 'मुख्य रंग'], 'Font Size': ['अक्षरको आकार', 'फ़ॉन्ट आकार'], 'Normal': ['सामान्य', 'सामान्य'],
+    'A-': ['अ-', 'अ-'], 'A+': ['अ+', 'अ+'], 'Language': ['भाषा', 'भाषा'],
+    'App Settings': ['एप सेटिङ', 'ऐप सेटिंग्स'], 'Check for Updates': ['अपडेट जाँच', 'अपडेट जाँचें'],
+    'Get the latest version': ['नयाँ संस्करण पाउनुहोस्', 'नवीनतम संस्करण पाएँ'], 'Check Now': ['जाँच गर्नुहोस्', 'अभी जाँचें'],
+    'Up to Date': ['अद्यावधिक छ', 'अप टू डेट'], 'Auto Update': ['स्वतः अपडेट', 'ऑटो अपडेट'],
+    'Update apps automatically': ['एप आफैँ अपडेट गर्नुहोस्', 'ऐप अपने आप अपडेट करें'],
+    'Download Notifications': ['डाउनलोड सूचना', 'डाउनलोड सूचनाएँ'], 'Get notified on downloads': ['डाउनलोडको सूचना पाउनुहोस्', 'डाउनलोड की सूचना पाएँ'],
+    'Data Saver Mode': ['डेटा बचत मोड', 'डेटा सेवर मोड'], 'Use less mobile data': ['कम मोबाइल डेटा प्रयोग गर्नुहोस्', 'कम मोबाइल डेटा का उपयोग करें'],
+    'Notifications': ['सूचनाहरू', 'सूचनाएँ'], 'App Notifications': ['एप सूचना', 'ऐप सूचनाएँ'],
+    'Get notified about app updates': ['एप अपडेटको सूचना पाउनुहोस्', 'ऐप अपडेट की सूचना पाएँ'],
+    'News & Updates': ['समाचार र अपडेट', 'समाचार और अपडेट'], 'Receive latest news': ['ताजा समाचार पाउनुहोस्', 'ताज़ा समाचार पाएँ'],
+    'Promotions': ['प्रवर्द्धन', 'प्रमोशन'], 'Get offers and discounts': ['अफर र छुट पाउनुहोस्', 'ऑफ़र और छूट पाएँ'],
+    'Data & Privacy': ['डेटा र गोपनीयता', 'डेटा और गोपनीयता'], 'Clear Cache': ['क्यास हटाउनुहोस्', 'कैश साफ़ करें'],
+    'Free up storage space': ['भण्डारण खाली गर्नुहोस्', 'स्टोरेज खाली करें'], 'Clear': ['हटाउनुहोस्', 'साफ़ करें'],
+    'Clear History': ['इतिहास हटाउनुहोस्', 'इतिहास साफ़ करें'], 'Remove browsing history': ['ब्राउजिङ इतिहास हटाउनुहोस्', 'ब्राउज़िंग इतिहास हटाएँ'],
+    'Read our privacy policy': ['हाम्रो गोपनीयता नीति पढ्नुहोस्', 'हमारी गोपनीयता नीति पढ़ें'],
+    'About & Support': ['परिचय र सहयोग', 'जानकारी और सहायता'], 'About Contact Nepal': ['कन्ट्याक्ट नेपालबारे', 'कॉन्टैक्ट नेपाल के बारे में'],
+    'App info & details': ['एपको जानकारी र विवरण', 'ऐप की जानकारी और विवरण'], 'Read terms & conditions': ['नियम तथा सर्त पढ्नुहोस्', 'नियम और शर्तें पढ़ें'],
+    'Help & Support': ['मद्दत र सहयोग', 'मदद और सहायता'], 'Get help and contact us': ['मद्दत लिनुहोस् र सम्पर्क गर्नुहोस्', 'मदद लें और संपर्क करें'],
+
+    // Footer, forms, messages
+    '© 2026 Sattya Bahadur Rokaya. All Rights Reserved.': ['© २०२६ सत्य बहादुर रोकाया। सर्वाधिकार सुरक्षित।', '© 2026 सत्य बहादुर रोकाया। सर्वाधिकार सुरक्षित।'],
+    'Powered by': ['सञ्चालन माध्यम', 'संचालन माध्यम'], 'Full Name': ['पूरा नाम', 'पूरा नाम'],
+    'Save Changes': ['परिवर्तन सुरक्षित गर्नुहोस्', 'बदलाव सहेजें'], 'Cancel': ['रद्द गर्नुहोस्', 'रद्द करें'],
+    'Contact Me': ['सम्पर्क गर्नुहोस्', 'मुझसे संपर्क करें'], 'Close': ['बन्द गर्नुहोस्', 'बंद करें'],
+    'Saved!': ['सुरक्षित भयो!', 'सहेजा गया!'], 'Setting saved!': ['सेटिङ सुरक्षित भयो!', 'सेटिंग सहेजी गई!'],
+    'Theme color updated!': ['थिमको रङ बदलियो!', 'थीम का रंग बदल गया!'],
+    'Open menu': ['मेनु खोल्नुहोस्', 'मेनू खोलें'], 'Scroll to top': ['माथि जानुहोस्', 'ऊपर जाएँ'], 'Close modal': ['बन्द गर्नुहोस्', 'बंद करें'],
+    'Profile': ['प्रोफाइल', 'प्रोफ़ाइल'], 'Dolpa': ['डोल्पा', 'डोल्पा'], 'Contact Nepal Logo': ['कन्ट्याक्ट नेपालको लोगो', 'कॉन्टैक्ट नेपाल का लोगो'],
+    'Sattya Bahadur Rokaya in Dolpa': ['डोल्पामा सत्य बहादुर रोकाया', 'डोल्पा में सत्य बहादुर रोकाया'],
+
+    // Popup details
+    'Service Detail': ['सेवा विवरण', 'सेवा विवरण'], 'Title': ['शीर्षक', 'शीर्षक'], 'Subtitle': ['उपशीर्षक', 'उपशीर्षक'],
+    'Service • Mobile Apps': ['सेवा • मोबाइल एप', 'सेवा • मोबाइल ऐप'], 'Service • Electrical': ['सेवा • विद्युत्', 'सेवा • बिजली'],
+    'Service • Solar': ['सेवा • सोलार', 'सेवा • सोलर'], 'Service • Mobile Tech': ['सेवा • मोबाइल प्रविधि', 'सेवा • मोबाइल तकनीक'],
+    'Service • Media': ['सेवा • मिडिया', 'सेवा • मीडिया'], 'Service • Design': ['सेवा • डिजाइन', 'सेवा • डिज़ाइन'],
+    'Service • Language': ['सेवा • भाषा', 'सेवा • भाषा'], 'Skill': ['सीप', 'कौशल'],
+    'Material Design 3 UI': ['मटेरियल डिजाइन ३ इन्टरफेस', 'मटेरियल डिज़ाइन 3 इंटरफ़ेस'], 'Offline caching': ['अफलाइन भण्डारण', 'ऑफ़लाइन कैशिंग'],
+    'Nepali & English support': ['नेपाली र अंग्रेजी भाषा', 'नेपाली और अंग्रेज़ी भाषा'], 'Play Store publishing': ['प्ले स्टोरमा प्रकाशन', 'प्ले स्टोर पर प्रकाशन'],
+    'Firebase': ['फायरबेस', 'फ़ायरबेस'], 'Android': ['एन्ड्रोइड', 'एंड्रॉइड'],
+    'Complete wiring': ['पूर्ण वायरिङ', 'पूरी वायरिंग'], 'DB Box & MCB setup': ['डीबी बक्स र एमसीबी जडान', 'डीबी बॉक्स और एमसीबी सेटअप'],
+    'Earthing & maintenance': ['अर्थिङ र मर्मत', 'अर्थिंग और रखरखाव'], 'Safety First': ['सुरक्षा पहिले', 'सुरक्षा पहले'],
+    'DB Box': ['डीबी बक्स', 'डीबी बॉक्स'], 'Earthing': ['अर्थिङ', 'अर्थिंग'],
+    'Panel • Battery • Inverter': ['प्यानल • ब्याट्री • इन्भर्टर', 'पैनल • बैटरी • इन्वर्टर'],
+    'Off-grid solar setup': ['अफ-ग्रिड सोलार जडान', 'ऑफ़-ग्रिड सोलर सेटअप'], 'Battery bank wiring': ['ब्याट्री बैंक वायरिङ', 'बैटरी बैंक वायरिंग'],
+    'Inverter installation': ['इन्भर्टर जडान', 'इन्वर्टर स्थापना'], 'Solar': ['सोलार', 'सोलर'], 'Battery': ['ब्याट्री', 'बैटरी'], 'Inverter': ['इन्भर्टर', 'इन्वर्टर'],
+    'Firmware flashing': ['फर्मवेयर फ्ल्यासिङ', 'फ़र्मवेयर फ़्लैशिंग'], 'FRP solutions': ['एफआरपी समाधान', 'एफआरपी समाधान'],
+    'Display & battery replacement': ['डिस्प्ले र ब्याट्री फेर्ने', 'डिस्प्ले और बैटरी बदलना'],
+    'Flashing': ['फ्ल्यासिङ', 'फ़्लैशिंग'], 'FRP': ['एफआरपी', 'एफआरपी'], 'Display': ['डिस्प्ले', 'डिस्प्ले'],
+    'Facebook & TikTok reels': ['फेसबुक र टिकटक रिल्स', 'फ़ेसबुक और टिकटॉक रील्स'],
+    'Smooth editing & color grading': ['सफा सम्पादन र रङ मिलान', 'सहज एडिटिंग और कलर ग्रेडिंग'],
+    'Reels': ['रिल्स', 'रील्स'], 'DaVinci Resolve': ['डाभिन्ची रिजल्भ', 'डाविंची रिज़ॉल्व'],
+    'Certificates': ['प्रमाणपत्र', 'प्रमाणपत्र'], 'Event cards': ['कार्यक्रम कार्ड', 'इवेंट कार्ड'], 'YouTube thumbnails': ['युट्युब थम्बनेल', 'यूट्यूब थंबनेल'],
+    'Canva': ['क्यानभा', 'कैनवा'], 'Posters': ['पोस्टर', 'पोस्टर'], 'Logos': ['लोगो', 'लोगो'],
+    'Document translation': ['कागजात अनुवाद', 'दस्तावेज़ अनुवाद'], 'Unicode typing': ['युनिकोड टाइपिङ', 'यूनिकोड टाइपिंग'],
+    'i18n JSON support': ['बहुभाषा फाइल सहयोग', 'बहुभाषा फ़ाइल सहायता'], 'English': ['अंग्रेजी', 'अंग्रेज़ी'], 'i18n': ['बहुभाषा', 'बहुभाषा'],
+    'UI Framework': ['इन्टरफेस फ्रेमवर्क', 'इंटरफ़ेस फ़्रेमवर्क'], 'Cross-platform Android app UI development.': ['विभिन्न प्लेटफर्ममा चल्ने एन्ड्रोइड एप इन्टरफेस विकास।', 'क्रॉस-प्लेटफ़ॉर्म एंड्रॉइड ऐप इंटरफ़ेस विकास।'],
+    'Responsive widgets': ['हरेक स्क्रिनमा मिल्ने विजेट', 'रिस्पॉन्सिव विजेट'], 'Dark/Light themes': ['अँध्यारो/उज्यालो थिम', 'डार्क/लाइट थीम'],
+    'Programming Language': ['प्रोग्रामिङ भाषा', 'प्रोग्रामिंग भाषा'], 'Clean, null-safe application logic.': ['सफा र नल-सेफ एप तर्क।', 'साफ़ और नल-सेफ़ ऐप लॉजिक।'],
+    'Async/Await': ['एसिन्क/अवेट', 'एसिंक/अवेट'], 'JSON parsing': ['जेसन पार्सिङ', 'जेसन पार्सिंग'],
+    'Build & Publish': ['निर्माण र प्रकाशन', 'निर्माण और प्रकाशन'], 'APK/AAB builds and Play Console publishing.': ['एपीके/एएबी निर्माण र प्ले कन्सोलमा प्रकाशन।', 'एपीके/एएबी बिल्ड और प्ले कंसोल पर प्रकाशन।'],
+    'Signed releases': ['हस्ताक्षरित संस्करण', 'साइन किए गए रिलीज़'], 'Optimization': ['अनुकूलन', 'ऑप्टिमाइज़ेशन'],
+    'Technical': ['प्राविधिक', 'तकनीकी'], 'Residential & commercial wiring.': ['घरायसी र व्यावसायिक वायरिङ।', 'घरेलू और व्यावसायिक वायरिंग।'],
+    'DB box': ['डीबी बक्स', 'डीबी बॉक्स'], 'Safety earthing': ['सुरक्षा अर्थिङ', 'सुरक्षा अर्थिंग'], 'Electrical': ['विद्युत्', 'बिजली'],
+    'Renewable Energy': ['नवीकरणीय ऊर्जा', 'नवीकरणीय ऊर्जा'], 'Off-grid solar installation.': ['अफ-ग्रिड सोलार जडान।', 'ऑफ़-ग्रिड सोलर स्थापना।'],
+    'Battery bank': ['ब्याट्री बैंक', 'बैटरी बैंक'], 'Inverter setup': ['इन्भर्टर सेटअप', 'इन्वर्टर सेटअप'],
+    'Hardware/Software': ['हार्डवेयर/सफ्टवेयर', 'हार्डवेयर/सॉफ़्टवेयर'], 'Flashing, FRP, display & battery repairs.': ['फ्ल्यासिङ, एफआरपी, डिस्प्ले र ब्याट्री मर्मत।', 'फ़्लैशिंग, एफआरपी, डिस्प्ले और बैटरी मरम्मत।'],
+    'Software flashing': ['सफ्टवेयर फ्ल्यासिङ', 'सॉफ़्टवेयर फ़्लैशिंग'], 'Screen replacement': ['स्क्रिन फेर्ने', 'स्क्रीन बदलना'], 'Repair': ['मर्मत', 'रिपेयर'],
+    'Design': ['डिजाइन', 'डिज़ाइन'], 'Clean and user-friendly layouts.': ['सफा र प्रयोग गर्न सजिलो बनावट।', 'साफ़ और उपयोग में आसान लेआउट।'],
+    'Mobile-first': ['मोबाइललाई प्राथमिकता', 'मोबाइल को प्राथमिकता'], 'Accessible colors': ['सबैले देख्न सक्ने रङ', 'सुलभ रंग'], 'UI/UX': ['यूआई/यूएक्स', 'यूआई/यूएक्स'],
+    'Media': ['मिडिया', 'मीडिया'], 'DaVinci Resolve & CapCut editing.': ['डाभिन्ची रिजल्भ र क्यापकट सम्पादन।', 'डाविंची रिज़ॉल्व और कैपकट एडिटिंग।'],
+    'Color grading': ['रङ मिलान', 'कलर ग्रेडिंग'], 'Reels editing': ['रिल्स सम्पादन', 'रील्स एडिटिंग'], 'Video': ['भिडियो', 'वीडियो'],
+    'Visuals': ['दृश्य सामग्री', 'दृश्य सामग्री'], 'Certificates, invitations & banners.': ['प्रमाणपत्र, निमन्त्रणा र ब्यानर।', 'प्रमाणपत्र, निमंत्रण और बैनर।'],
+    'Print-ready': ['छाप्न तयार', 'प्रिंट के लिए तैयार'], 'Social graphics': ['सामाजिक सञ्जाल ग्राफिक', 'सोशल ग्राफ़िक्स'],
+    'Bilingual': ['दुई भाषा', 'द्विभाषी'], 'Dual-language apps & translation.': ['दुई भाषाका एप र अनुवाद।', 'द्विभाषी ऐप और अनुवाद।'],
+    'Translation': ['अनुवाद', 'अनुवाद'], 'Localization': ['स्थानीयकरण', 'स्थानीयकरण']
+  };
+
+  // Messages and popup descriptions: Nepali -> [English, Hindi]
+  const NE = {
+    'मुख्य विशेषताहरू': ['Key Features', 'मुख्य विशेषताएँ'],
+    'फ्लटर र डार्ट प्रयोग गरेर आधुनिक, छिटो र बहुभाषिक एन्ड्रोइड एपहरू विकास गरिन्छ।': ['Modern, fast and multilingual Android apps built with Flutter and Dart.', 'फ़्लटर और डार्ट से आधुनिक, तेज़ और बहुभाषी एंड्रॉइड ऐप बनाए जाते हैं।'],
+    'घर, विद्यालय र कार्यालयका लागि सुरक्षित विद्युत् वायरिङ सेवा।': ['Safe electrical wiring service for homes, schools and offices.', 'घर, स्कूल और कार्यालय के लिए सुरक्षित बिजली वायरिंग सेवा।'],
+    'सोलार प्यानल, ब्याट्री र इन्भर्टर सेटअप सेवा।': ['Solar panel, battery and inverter setup service.', 'सोलर पैनल, बैटरी और इन्वर्टर सेटअप सेवा।'],
+    'मोबाइल फ्ल्यासिङ, एफआरपी अनलक, डिस्प्ले र ब्याट्री फेर्ने सेवा।': ['Mobile flashing, FRP unlock, and display and battery replacement.', 'मोबाइल फ़्लैशिंग, एफआरपी अनलॉक, डिस्प्ले और बैटरी बदलना।'],
+    'आकर्षक रिल्स, सर्ट्स र भिडियो एडिटिङ सेवा।': ['Engaging Reels, Shorts and video editing service.', 'आकर्षक रील्स, शॉर्ट्स और वीडियो एडिटिंग सेवा।'],
+    'प्रमाणपत्र, निमन्त्रणा कार्ड, पोस्टर र थम्बनेल डिजाइन।': ['Certificate, invitation card, poster and thumbnail design.', 'प्रमाणपत्र, निमंत्रण कार्ड, पोस्टर और थंबनेल डिज़ाइन।'],
+    'नेपाली र अङ्ग्रेजी अनुवाद तथा एप लोकलाइजेसन सेवा।': ['Nepali and English translation and app localization service.', 'नेपाली और अंग्रेज़ी अनुवाद तथा ऐप लोकलाइज़ेशन सेवा।'],
+    'नेपाली': ['Nepali', 'नेपाली'],
+    'तपाईँसँग नवीनतम संस्करण (v2.0) छ!': ['You have the latest version (v2.0)!', 'आपके पास नवीनतम संस्करण (v2.0) है!'],
+    'क्यास सफलतापूर्वक क्लियर भयो!': ['Cache cleared successfully!', 'कैश सफलतापूर्वक साफ़ हो गया!'],
+    'ब्राउजिङ हिस्ट्री क्लियर भयो!': ['Browsing history cleared!', 'ब्राउज़िंग इतिहास साफ़ हो गया!'],
+    'प्रोफाइल सफलतापूर्वक अपडेट भयो!': ['Profile updated successfully!', 'प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई!'],
+    'धन्यवाद! तपाईँको सन्देश प्राप्त भयो।': ['Thank you! Your message has been received.', 'धन्यवाद! आपका संदेश मिल गया है।']
+  };
+
+  Object.keys(NE).forEach(k => { EN[NE[k][0]] = [k, NE[k][1]]; });
+
+  // Paragraphs with bold words inside, in page order: [Nepali, Hindi]
+  const B = s => '<strong class="text-slate-900 dark:text-white">' + s + '</strong>';
+  const RICH = [
+    ['नमस्ते! म ' + B('सत्य बहादुर रोकाया') + ', मुड्केचुला गाउँपालिका - ८, ओक्टा, डोल्पाबाट हुँ। म मोबाइल एप विकासकर्ता, विद्युत् तथा सोलार वायरिङ प्राविधिक, मोबाइल मर्मत विशेषज्ञ र डिजिटल सामग्री सर्जक हुँ।',
+     'नमस्ते! मैं ' + B('सत्य बहादुर रोकाया') + ', मुड़केचुला ग्रामीण नगरपालिका - 8, ओक्टा, डोल्पा से हूँ। मैं मोबाइल ऐप डेवलपर, इलेक्ट्रिकल और सोलर वायरिंग तकनीशियन, मोबाइल रिपेयर विशेषज्ञ और डिजिटल कंटेंट क्रिएटर हूँ।'],
+    ['नमस्ते! म <strong>सत्य बहादुर रोकाया</strong>, मुड्केचुला गाउँपालिका - ८, ओक्टा, डोल्पाबाट हुँ। म मोबाइल एप विकासकर्ता, विद्युत् तथा सोलार वायरिङ प्राविधिक, मोबाइल मर्मत विशेषज्ञ र डिजिटल सर्जक हुँ। म फ्लटर र डार्ट प्रयोग गरेर सफा इन्टरफेस र बहुभाषिक आधुनिक एन्ड्रोइड एप बनाउँछु। म घर, विद्यालय र कार्यालयको विद्युत् वायरिङ, सोलार वायरिङ तथा मोबाइल मर्मत (फ्ल्यासिङ, एफआरपी, डिस्प्ले र ब्याट्री फेर्ने) गर्छु।',
+     'नमस्ते! मैं <strong>सत्य बहादुर रोकाया</strong>, मुड़केचुला ग्रामीण नगरपालिका - 8, ओक्टा, डोल्पा से हूँ। मैं मोबाइल ऐप डेवलपर, इलेक्ट्रिकल और सोलर वायरिंग तकनीशियन, मोबाइल रिपेयर विशेषज्ञ और डिजिटल क्रिएटर हूँ। मैं फ़्लटर और डार्ट से साफ़ इंटरफ़ेस वाले बहुभाषी आधुनिक एंड्रॉइड ऐप बनाता हूँ। मैं घर, स्कूल और कार्यालय की बिजली वायरिंग, सोलर वायरिंग और मोबाइल रिपेयर (फ़्लैशिंग, एफआरपी, डिस्प्ले और बैटरी बदलना) करता हूँ।'],
+    ['तपाईंले <strong>सेटिङ</strong> ट्याबबाट जुनसुकै बेला क्यास डेटा र स्थानीय इतिहास हटाउन सक्नुहुन्छ।',
+     'आप <strong>सेटिंग</strong> टैब से कभी भी कैश डेटा और स्थानीय इतिहास साफ़ कर सकते हैं।'],
+    ['<strong>१. स्वीकृति:</strong> यो वेबसाइट प्रयोग गरेर वा कन्ट्याक्ट नेपाल डाउनलोड गरेर तपाईं यी सर्तहरूमा सहमत हुनुहुन्छ।',
+     '<strong>1. स्वीकृति:</strong> इस वेबसाइट का उपयोग करके या कॉन्टैक्ट नेपाल डाउनलोड करके आप इन शर्तों से सहमत होते हैं।'],
+    ['<strong>२. सेवाहरू:</strong> विद्युत् वायरिङ, सोलार जडान, फ्लटर एप विकास, मोबाइल मर्मत र ग्राफिक डिजाइन आपसी सहमतिका आधारमा प्रदान गरिन्छ।',
+     '<strong>2. सेवाएँ:</strong> बिजली वायरिंग, सोलर सेटअप, फ़्लटर ऐप विकास, मोबाइल रिपेयर और ग्राफ़िक डिज़ाइन आपसी सहमति के आधार पर दिए जाते हैं।'],
+    ['<strong>३. सम्पर्क:</strong> कुनै पनि जानकारीका लागि <strong>9842350426</strong> वा <strong>sattyabahadurrokaya@gmail.com</strong> मा सम्पर्क गर्नुहोस्।',
+     '<strong>3. संपर्क:</strong> किसी भी जानकारी के लिए <strong>9842350426</strong> या <strong>sattyabahadurrokaya@gmail.com</strong> पर संपर्क करें।']
+  ];
+
+  const OPTIONS = { ne: ['Nepali', 'नेपाली', 'नेपाली'], en: ['English', 'अंग्रेजी', 'अंग्रेज़ी'], hi: ['Hindi', 'हिन्दी', 'हिन्दी'] };
+  const TITLES = {
+    en: 'Sattya Bahadur Rokaya — Official Portfolio',
+    ne: 'सत्य बहादुर रोकाया — आधिकारिक पोर्टफोलियो',
+    hi: 'सत्य बहादुर रोकाया — आधिकारिक पोर्टफ़ोलियो'
+  };
+  const ATTRS = ['placeholder', 'aria-label', 'alt'];
+  const COL = { en: 0, ne: 1, hi: 2 };
+  let current = 'en';
+
+  function translate(text) {
+    const key = text.replace(/\s+/g, ' ').trim();
+    let row = null;
+    if (Object.prototype.hasOwnProperty.call(EN, key)) row = [key, EN[key][0], EN[key][1]];
+    else if (Object.prototype.hasOwnProperty.call(NE, key)) row = [NE[key][0], key, NE[key][1]];
+    if (!row) return text;
+    return text.match(/^\s*/)[0] + row[COL[current]] + text.match(/\s*$/)[0];
+  }
+
+  // Keep every original so switching languages back and forth stays exact.
+  const textMemo = new WeakMap();
+  const attrMemo = new WeakMap();
+
+  function doText(node) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest('script, style, option, textarea, [data-rich]')) return;
+    let memo = textMemo.get(node);
+    if (!memo || node.data !== memo.shown) memo = { original: node.data };
+    memo.shown = translate(memo.original);
+    textMemo.set(node, memo);
+    if (node.data !== memo.shown) node.data = memo.shown;
+  }
+
+  function doAttrs(el) {
+    let memo = attrMemo.get(el);
+    ATTRS.forEach(name => {
+      if (!el.hasAttribute(name)) return;
+      if (!memo) { memo = {}; attrMemo.set(el, memo); }
+      if (!(name in memo)) memo[name] = el.getAttribute(name);
+      el.setAttribute(name, translate(memo[name]));
+    });
+  }
+
+  function walk(root) {
+    if (root.nodeType === Node.TEXT_NODE) return doText(root);
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+    doAttrs(root);
+    root.querySelectorAll('*').forEach(doAttrs);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(doText);
+  }
+
+  const richEls = Array.from(document.querySelectorAll('#view-home p, #view-about p, #view-privacy p, #view-terms p'))
+    .filter(p => p.querySelector('strong'));
+  const richOriginals = richEls.map(p => p.innerHTML);
+  richEls.forEach(p => p.setAttribute('data-rich', ''));
+
+  // Stop browser auto-translate from mixing languages.
+  document.documentElement.setAttribute('translate', 'no');
+
+  window.changeLanguage = function (lang) {
+    current = lang in COL ? lang : 'en';
+    localStorage.setItem('lang', current);
+    document.documentElement.lang = current;
+    document.title = TITLES[current];
+    richEls.forEach((p, i) => {
+      p.innerHTML = (current !== 'en' && RICH[i]) ? RICH[i][COL[current] - 1] : richOriginals[i];
+    });
+    walk(document.body);
+    const select = document.getElementById('settingsLangSelect');
+    if (select) {
+      Array.from(select.options).forEach(o => { o.textContent = OPTIONS[o.value][COL[current]]; });
+      select.value = current;
+    }
+  };
+
+  // Translate popups, toasts and buttons that change after load.
+  new MutationObserver(changes => {
+    changes.forEach(c => {
+      if (c.type === 'characterData') doText(c.target);
+      else c.addedNodes.forEach(walk);
+    });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  window.changeLanguage(localStorage.getItem('lang') || 'en');
+})();
   </script>
 </body>
 </html>
